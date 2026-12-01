@@ -5,6 +5,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le RGPD dans les collectivités : le guide animé</title>
+<meta name="description" content="Guide animé sur le RGPD dans les collectivités territoriales : obligations, rôle du DPO, comment le devenir, droits des administrés. Chaque point renvoie aux textes officiels.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://shamsetdean.github.io/rgpd/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://shamsetdean.github.io/rgpd/">
+<meta property="og:title" content="Le RGPD dans les collectivités : le guide animé">
+<meta property="og:description" content="Obligations, rôle du DPO, droits des administrés. Tout est sourcé, rien n'est inventé.">
+<meta property="og:image" content="https://shamsetdean.github.io/rgpd/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le RGPD dans les collectivités, guide animé, avec un bouclier et un cadenas dorés">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le RGPD dans les collectivités : le guide animé">
+<meta name="twitter:description" content="Obligations, rôle du DPO, droits des administrés. Tout est sourcé, rien n'est inventé.">
+<meta name="twitter:image" content="https://shamsetdean.github.io/rgpd/og-image.png">
 <style>
   :root{
     --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
@@ -52,6 +70,13 @@
   .hero .btn{margin-top:30px}
   .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
   @keyframes rip{to{transform:scale(4);opacity:0}}
+  .brand{position:absolute;top:22px;left:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;align-items:center;gap:10px;color:var(--paper);text-decoration:none;opacity:0;animation:slidein .5s .1s ease forwards}
+  .brand-mark{width:38px;height:38px;transition:transform .4s}
+  .brand:hover .brand-mark{transform:rotate(-6deg) scale(1.06)}
+  .brand span{display:flex;flex-direction:column;line-height:1.05}
+  .brand b{font-family:Georgia,serif;font-size:1.15rem;letter-spacing:.02em}
+  .brand small{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.7}
+  @media(max-width:860px){.brand{position:relative;top:auto;left:auto;margin:0 24px 18px}}
   .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
   .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
   .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
@@ -277,6 +302,7 @@
 
 <header class="hero">
   <div class="bits" id="bits" aria-hidden="true"></div>
+  <a class="brand" href="#" aria-label="RGPD et collectivités, haut de page"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fbf8f1" fill-opacity=".08" stroke="rgba(251,248,241,.25)"/><path d="M32 9 L52 17 V31 C52 44 43.5 52 32 56 C20.5 52 12 44 12 31 V17 Z" fill="none" stroke="#f3a712" stroke-width="3.2" stroke-linejoin="round"/><path d="M25.5 33 V28.5 a6.5 6.5 0 0 1 13 0 V33" fill="none" stroke="#f3a712" stroke-width="3.2" stroke-linecap="round"/><rect x="22" y="32" width="20" height="14" rx="3" fill="#f3a712"/><circle cx="32" cy="38" r="2.4" fill="#14213d"/><rect x="31" y="39" width="2" height="4" rx="1" fill="#14213d"/></svg><span><b>RGPD</b><small>Collectivités</small></span></a>
   <div class="socials" aria-label="Réseaux sociaux">
     <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
   <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
