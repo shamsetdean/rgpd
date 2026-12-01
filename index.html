@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Icônes : Lucide (https://lucide.dev), licence ISC -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le RGPD dans les collectivités : le guide animé</title>
+<style>
+  :root{
+    --ink:#14213d; --paper:#fbf8f1; --accent:#e4572e; --teal:#1b998b;
+    --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
+    --navh:52px; --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2}
+  a{color:var(--teal)}
+  img,svg{display:block}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  svg.ico{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  section[id],footer[id]{scroll-margin-top:calc(var(--navh) + 8px)}
+
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+  .right button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--gold);color:var(--ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .2s}
+  .skip:focus{top:12px}
+  .hint-kbd{font-size:.82rem;color:var(--muted);margin-top:10px}
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--gold),var(--teal));z-index:60}
+
+  /* Navigation */
+  nav{position:sticky;top:0;height:var(--navh);background:rgba(251,248,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--soft);z-index:50}
+  nav .wrap{height:100%;display:flex;align-items:center;gap:20px;overflow-x:auto;white-space:nowrap;font-size:.88rem;scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{text-decoration:none;color:var(--muted);font-weight:600;position:relative;padding:4px 0}
+  nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--accent);transition:width .3s}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active::after,nav a:hover::after{width:100%}
+
+  /* Hero */
+  header.hero{min-height:92vh;display:flex;flex-wrap:wrap;align-content:center;align-items:center;position:relative;overflow:hidden;background:var(--ink);color:var(--paper);padding:80px 0}
+  .hero .wrap{position:relative;z-index:2;flex:1 1 100%;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;width:100%}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .shield-box{display:none}}
+  .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:4px 14px;border-radius:999px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+  .hero h1{font-size:clamp(2.3rem,5.4vw,4.3rem);margin:20px 0 16px}
+  .hero h1 .typed{color:var(--gold);border-right:3px solid var(--gold);padding-right:4px;animation:caret 1s step-end infinite}
+  @keyframes caret{50%{border-color:transparent}}
+  .hero p{max-width:560px;font-size:1.12rem;opacity:.9}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:var(--white);padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:700;border:none;cursor:pointer;font:inherit;font-weight:700;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(228,87,46,.35)}
+  .hero .btn{margin-top:30px}
+  .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+  .socials{position:absolute;top:24px;right:max(24px,calc((100% - 1080px) / 2 + 24px));z-index:3;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px;max-width:calc(100% - 48px)}
+  .socials a{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;color:var(--paper);text-decoration:none;border:1px solid rgba(251,248,241,.22);padding:6px 12px;border-radius:999px;opacity:0;animation:slidein .5s ease forwards;transition:background .25s,border-color .25s,transform .25s,color .25s}
+  .socials a svg.ico{width:14px;height:14px;transition:transform .4s}
+  .socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .socials a:hover svg.ico{transform:scale(1.2) rotate(-8deg)}
+  .socials a:nth-of-type(1){animation-delay:.2s}.socials a:nth-of-type(2){animation-delay:.3s}.socials a:nth-of-type(3){animation-delay:.4s}.socials a:nth-of-type(4){animation-delay:.5s}.socials a:nth-of-type(5){animation-delay:.6s}
+  @keyframes slidein{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+  @media(max-width:860px){.socials{position:relative;top:auto;right:auto;justify-content:flex-start;padding:0 24px;margin-bottom:24px;max-width:none}}
+  .bits{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bit{position:absolute;top:-40px;font-family:"Courier New",monospace;color:var(--teal);opacity:.3;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh)}}
+  .shield-box{display:flex;justify-content:center}
+  .shield{width:100%;max-width:320px;animation:float 5s ease-in-out infinite}
+  .shield .draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2.4s .3s ease forwards}
+  .shield .lock{transform-origin:100px 125px;animation:pop .6s 2.2s both cubic-bezier(.3,1.6,.6,1)}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(251,248,241,.5);border-radius:14px}
+  .scroll-hint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{to{transform:translateY(14px);opacity:0}}
+
+  /* Sections */
+  section{padding:96px 0;border-bottom:1px solid var(--soft);position:relative}
+  section:nth-of-type(even){background:#f5f1e6}
+  .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+  section h2{font-size:clamp(1.8rem,3.8vw,2.7rem);margin:8px 0 16px}
+  .lead{font-size:1.08rem;color:var(--muted);max-width:740px}
+  .ref{display:inline-block;margin-top:8px;font-size:.78rem;background:var(--soft);padding:2px 9px;border-radius:6px;color:var(--ink)}
+  .grid{display:grid;gap:18px;margin-top:36px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:860px){.g3{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.g3,.g2{grid-template-columns:1fr}section{padding:70px 0}}
+
+  /* Apparition échelonnée */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;transition-delay:var(--d,0s)}
+  .reveal.on{opacity:1;transform:none}
+
+  /* Frise */
+  .tl{background:var(--white);border-radius:var(--radius);padding:24px;border-top:6px solid var(--c,var(--teal));box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .tl .yr{font-family:Georgia,serif;font-size:2.2rem;color:var(--c,var(--teal));line-height:1}
+  .tl b{display:block;margin:10px 0 6px}
+
+  /* Inclinaison au survol */
+  .tilt{transition:transform .2s ease;transform-style:preserve-3d;will-change:transform}
+
+  /* Détecteur */
+  .chip{background:var(--white);border:2px solid var(--soft);border-radius:14px;padding:18px;cursor:pointer;font-weight:600;transition:border-color .25s,background .25s,transform .25s;user-select:none;height:100%}
+  .chip .who{display:inline-block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px;display:block}
+  .chip:hover{transform:translateY(-3px);border-color:var(--ink)}
+  .chip .ans{display:block;font-weight:400;font-size:.9rem;margin-top:0;max-height:0;opacity:0;overflow:hidden;transition:all .4s}
+  .chip.open .ans{max-height:160px;opacity:1;margin-top:10px}
+  .chip.yes.open{border-color:var(--teal);background:#e8f6f4}
+  .chip.no.open{border-color:var(--gold);background:#fdf3de}
+  .chip.open{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+
+  /* Cartes retournables : hauteur commune, pas de débordement */
+  .flip{perspective:1000px;cursor:pointer;min-height:240px}
+  .flip-in{display:grid;height:100%;transition:transform .7s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+  .flip.turned .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;border-radius:var(--radius);padding:24px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+  .front{background:var(--ink);color:var(--paper)}
+  .front .num{font-family:Georgia,serif;font-size:2.6rem;color:var(--gold);line-height:1}
+  .front h3{font-size:1.25rem;margin-top:10px}
+  .front small{opacity:.6;margin-top:12px;display:flex;align-items:center;gap:6px}
+  .back{background:var(--teal);color:var(--white);transform:rotateY(180deg);font-size:.95rem}
+
+  /* Check-list */
+  .check{display:grid;gap:12px;margin-top:34px}
+  .item{display:flex;gap:16px;align-items:flex-start;background:var(--white);border-radius:14px;padding:18px 20px;cursor:pointer;border:2px solid transparent;transition:border-color .25s,transform .25s}
+  .item:hover{border-color:var(--soft);transform:translateX(6px)}
+  .box{width:30px;height:30px;margin-top:2px;border:2.5px solid var(--ink);border-radius:8px;flex:none;display:grid;place-items:center;transition:all .25s}
+  .box svg{width:18px;height:18px;stroke:var(--white);stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .1s}
+  .item.done .box{background:var(--teal);border-color:var(--teal);transform:scale(1.1)}
+  .item.done .box svg{stroke-dashoffset:0}
+  .item.done h3{text-decoration:line-through;text-decoration-color:var(--teal)}
+  .item h3{font-family:inherit;font-size:1.04rem}
+  .item p{font-size:.92rem;color:var(--muted)}
+  .meter{margin-top:24px;background:var(--soft);border-radius:999px;height:16px;overflow:hidden}
+  .meter div{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .5s;background-size:200% 100%;animation:shine 3s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .meter-label{font-weight:700;margin-top:8px}
+
+  /* Cartes génériques */
+  .card{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:0 6px 20px rgba(20,33,61,.07);height:100%}
+  .card h3{display:flex;gap:12px;align-items:center;margin-bottom:14px;font-size:1.2rem}
+  .card h3 .ico{color:var(--accent)}
+  .list{list-style:none}
+  .list li{padding:9px 0 9px 26px;position:relative;border-bottom:1px dashed var(--soft)}
+  .list li:last-child{border:none}
+  .list li::before{content:"";position:absolute;left:4px;top:1.05em;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  /* Orbite DPO */
+  .orbit-zone{display:flex;align-items:center;justify-content:center;height:100%;padding:40px 0;overflow:hidden}
+  .orbit{position:relative;width:min(calc(100% - 100px),320px);aspect-ratio:1}
+  .orbit .track{position:absolute;inset:12%;border:2px dashed rgba(20,33,61,.18);border-radius:50%}
+  .orbit .core{position:absolute;inset:33%;border-radius:50%;background:var(--accent);color:var(--white);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.5rem;font-weight:700;animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(228,87,46,.4)}100%{box-shadow:0 0 0 26px rgba(228,87,46,0)}}
+  .ring{position:absolute;inset:0;animation:spin 32s linear infinite}
+  .sat{position:absolute;width:0;height:0;animation:spin 32s linear infinite reverse}
+  .sat span{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--paper);font-size:.76rem;font-weight:600;padding:6px 10px;border-radius:10px;white-space:nowrap}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .types .type{background:var(--soft);border-radius:14px;padding:18px;height:100%}
+  .type b{display:block;color:var(--accent);margin-bottom:4px}
+  .warn{margin-top:22px;background:#fdf3de;border-left:6px solid var(--gold);padding:18px 20px;border-radius:10px}
+
+  /* Parcours pour devenir DPO */
+  .path{position:relative;margin-top:40px;padding-left:56px}
+  .path .line{position:absolute;left:21px;top:10px;bottom:10px;width:4px;background:var(--soft);border-radius:2px;overflow:hidden}
+  .path .line i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--teal),var(--gold),var(--accent));transition:height .2s linear}
+  .step{position:relative;background:var(--white);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,33,61,.06)}
+  .step:last-child{margin-bottom:0}
+  .step .dot{position:absolute;left:-48px;top:20px;width:34px;height:34px;border-radius:50%;background:var(--white);border:3px solid var(--soft);display:grid;place-items:center;font-weight:800;font-size:.9rem;transition:all .4s}
+  .step.lit .dot{background:var(--teal);border-color:var(--teal);color:var(--white);transform:scale(1.12)}
+  .step h3{font-size:1.15rem;margin-bottom:6px}
+  .bars{display:grid;gap:10px;margin-top:14px}
+  .bar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:.9rem}
+  @media(max-width:520px){.bar{grid-template-columns:100px 1fr 44px}}
+  .bar .track2{height:14px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar b{text-align:right}
+
+  /* Jeu peut / ne peut pas */
+  .game{margin-top:34px;background:var(--white);border-radius:22px;padding:30px;box-shadow:0 10px 30px rgba(20,33,61,.08)}
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.9rem}
+  .stmt{font-family:Georgia,serif;font-size:1.35rem;margin:20px 0;min-height:3.4em;display:flex;align-items:center;transition:opacity .25s,transform .25s}
+  .stmt.out{opacity:0;transform:translateX(-30px)}
+  .game-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .gbtn{border:none;border-radius:12px;padding:16px;font:inherit;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s}
+  .gbtn:hover:not([disabled]){transform:translateY(-2px)}
+  .gbtn[disabled]{opacity:.55;cursor:default}
+  .gbtn.can{background:#e8f6f4;color:#0f6b61}
+  .gbtn.cannot{background:#fde8e2;color:#a23a1b}
+  .gfeed{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .gfeed.show{display:block;animation:fadeup .35s}
+  @keyframes fadeup{from{opacity:0;transform:translateY(8px)}}
+  .piles{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+  @media(max-width:640px){.piles,.game-btns{grid-template-columns:1fr}}
+  .pile{border-radius:14px;padding:16px;min-height:80px}
+  .pile h4{font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .pile.can{background:#e8f6f4} .pile.cannot{background:#fde8e2}
+  .pile div{font-size:.86rem;padding:6px 0;border-bottom:1px dashed rgba(20,33,61,.12);animation:fadeup .4s}
+
+  /* Droits */
+  .rights{margin-top:30px;display:grid;gap:10px}
+  .right{background:var(--white);border-radius:14px;overflow:hidden;border:2px solid transparent;transition:border-color .3s}
+  .right.open{border-color:var(--teal)}
+  .right button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;box-sizing:border-box;padding:18px 22px;font-weight:700}
+  .right .plus{transition:transform .3s;font-size:1.5rem;line-height:1;color:var(--accent)}
+  .right.open .plus{transform:rotate(45deg)}
+  .right .body{max-height:0;overflow:hidden;transition:max-height .4s,padding .4s;padding:0 22px;color:var(--muted)}
+  .right.open .body{max-height:240px;padding-bottom:18px}
+  .delay{display:flex;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .delay .pill{background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-weight:700}
+  .delay .pill.alt{background:var(--gold);color:var(--ink)}
+
+  /* Chrono 72 h */
+  .alarm{margin-top:34px;background:var(--ink);color:var(--paper);border-radius:22px;padding:34px;display:grid;grid-template-columns:200px 1fr;gap:36px;align-items:center}
+  @media(max-width:720px){.alarm{grid-template-columns:1fr;text-align:center}.alarm .steps3{text-align:left}}
+  .clock{width:190px;height:190px;margin:0 auto;position:relative}
+  .clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .clock .val{position:absolute;inset:0;display:grid;place-items:center;font-family:Georgia,serif;font-size:2.3rem;color:var(--gold)}
+  .alarm.ringing .clock{animation:shake .3s 3}
+  .steps3{display:grid;gap:10px;margin:16px 0}
+  .steps3 div{background:rgba(255,255,255,.08);padding:12px 14px;border-radius:10px}
+  .alarm .ref{background:rgba(255,255,255,.12);color:inherit}
+
+  /* Sanctions */
+  .lvl{border-radius:var(--radius);padding:24px;color:var(--white);height:100%}
+  .lvl .big{font-family:Georgia,serif;font-size:2.1rem;display:block;line-height:1.1;margin-bottom:8px}
+  .counter{font-variant-numeric:tabular-nums}
+
+  /* Quiz */
+  .quiz{margin-top:30px;background:var(--white);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,33,61,.08);position:relative;overflow:hidden}
+  .q-head{display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+  .q-bar{height:6px;background:var(--soft);border-radius:999px;margin-top:10px;overflow:hidden}
+  .q-bar i{display:block;height:100%;background:var(--accent);transition:width .4s}
+  .q-text{font-family:Georgia,serif;font-size:1.4rem;margin:18px 0 20px}
+  .opts{display:grid;gap:10px}
+  .opt{text-align:left;background:var(--paper);border:2px solid var(--soft);border-radius:12px;padding:14px 16px;font:inherit;cursor:pointer;transition:border-color .2s,transform .2s}
+  .opt:hover:not([disabled]){border-color:var(--ink);transform:translateX(4px)}
+  .opt.good{background:#e8f6f4;border-color:var(--teal)}
+  .opt.bad{background:#fde8e2;border-color:var(--accent);animation:shake .3s 2}
+  .explain{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft);display:none}
+  .explain.show{display:block;animation:fadeup .35s}
+  .quiz .btn{margin-top:18px}
+  .score{text-align:center}
+  .score .big{font-family:Georgia,serif;font-size:4rem;color:var(--accent)}
+  .confetti{position:absolute;top:-12px;width:9px;height:14px;animation:drop 2.6s ease-in forwards;pointer-events:none}
+  @keyframes drop{to{transform:translateY(520px) rotate(720deg);opacity:0}}
+
+  /* Pied de page */
+  footer{background:var(--ink);color:var(--paper);padding:80px 0 40px}
+  footer h2{font-size:1.9rem;margin-bottom:20px}
+  footer ol{padding-left:22px;display:grid;gap:10px;font-size:.9rem}
+  footer a{color:var(--gold);word-break:break-all}
+  .legal{margin-top:50px;padding-top:18px;border-top:1px solid rgba(251,248,241,.12);font-size:.78rem;opacity:.65;transition:opacity .3s}
+  .legal:hover,.legal[open]{opacity:.9}
+  .legal summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+  .legal summary::-webkit-details-marker{display:none}
+  .legal summary::after{content:"+";font-size:1rem;line-height:1;transition:transform .3s}
+  .legal[open] summary::after{transform:rotate(45deg)}
+  .legal-body{margin-top:12px;display:grid;gap:8px;max-width:820px;line-height:1.55;animation:fadeup .35s}
+  .legal-body a{word-break:normal}
+  .legal-ref{opacity:.7;font-style:italic}
+  .bottom{margin-top:18px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;opacity:.7}
+  #toTop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--white);border:none;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:all .3s;z-index:55}
+  #toTop.show{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .shield .draw{stroke-dashoffset:0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#bases">Aller au contenu</a>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="bits" id="bits" aria-hidden="true"></div>
+  <div class="socials" aria-label="Réseaux sociaux">
+    <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener" aria-label="LinkedIn (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12h.01" />
+  <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+  <path d="M22 13a18.15 18.15 0 0 1-20 0" />
+  <rect width="20" height="14" x="2" y="6" rx="2" /></svg>LinkedIn</a>
+    <a href="https://github.com/shamsetdean" target="_blank" rel="noopener" aria-label="GitHub (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></svg>GitHub</a>
+    <a href="https://x.com/shamsetdean" target="_blank" rel="noopener" aria-label="X (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>X</a>
+    <a href="https://www.instagram.com/shamsetdean" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+  <circle cx="12" cy="13" r="3" /></svg>Instagram</a>
+    <a href="https://www.facebook.com/shamsetdean" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0" />
+  <circle cx="10" cy="8" r="5" />
+  <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" /></svg>Facebook</a>
+  </div>
+  <div class="wrap">
+    <div>
+      <span class="tag">Guide animé pour les collectivités territoriales</span>
+      <h1><span class="sr-only">Le RGPD dans les collectivités, expliqué simplement</span><span aria-hidden="true">Le RGPD dans les collectivités,<br><span class="typed" id="typed"></span></span></h1>
+      <p>Ce que dit le règlement européen, ce qu'il impose à une collectivité territoriale, et tout sur le délégué à la protection des données : son rôle, comment le devenir, ce qu'il peut faire ou non. Chaque point renvoie aux textes officiels.</p>
+      <a class="btn" href="#bases">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Commencer la visite
+      </a>
+    </div>
+    <div class="shield-box" aria-hidden="true">
+      <svg class="shield" viewBox="0 0 200 230">
+        <path d="M100 8 L182 40 V112 C182 162 146 202 100 222 C54 202 18 162 18 112 V40 Z" fill="rgba(27,153,139,.16)"/>
+        <path class="draw" d="M100 8 L182 40 V112 C182 162 146 202 100 222 C54 202 18 162 18 112 V40 Z" fill="none" stroke="#f3a712" stroke-width="3"/>
+        <g class="lock">
+          <path d="M80 100 V82 a20 20 0 0 1 40 0 V100" fill="none" stroke="#f3a712" stroke-width="9" stroke-linecap="round"/>
+          <rect x="66" y="98" width="68" height="58" rx="10" fill="#f3a712"/>
+          <circle cx="100" cy="122" r="8" fill="#14213d"/><rect x="96" y="124" width="8" height="18" rx="3" fill="#14213d"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#bases">Les bases</a><a href="#donnees">Données</a><a href="#principes">Principes</a>
+  <a href="#obligations">Obligations</a><a href="#dpo">Le DPO</a><a href="#devenir">Devenir DPO</a>
+  <a href="#peut">Peut ou ne peut pas</a><a href="#droits">Droits</a><a href="#violation">Fuite de données</a>
+  <a href="#sanctions">Sanctions</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a><a href="#mentions">Mentions légales</a>
+</div></nav>
+
+<!-- 1. BASES -->
+<section id="bases"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 1</span>
+    <h2>Le RGPD, c'est quoi exactement ?</h2>
+    <p class="lead">Le Règlement général sur la protection des données est le règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016. Il s'applique directement dans tous les États membres, donc à chaque collectivité territoriale, quelle que soit sa taille.</p>
+    <span class="ref">Règlement (UE) 2016/679, art. 99</span>
+    <p class="lead" style="margin-top:12px">Selon l'article 72 de la Constitution, les collectivités territoriales de la République sont les communes, les départements, les régions, les collectivités à statut particulier et les collectivités d'outre-mer. Toutes sont des autorités publiques au sens du RGPD.</p>
+    <span class="ref">Constitution, art. 72</span>
+  </div>
+  <div class="grid g3">
+    <div class="tl reveal tilt" style="--c:var(--teal)"><div class="yr">1978</div><b>Loi Informatique et Libertés</b><p>La loi n° 78-17 du 6 janvier 1978 crée la CNIL. Son article 1er pose que l'informatique doit être au service de chaque citoyen.</p></div>
+    <div class="tl reveal tilt" style="--c:var(--gold);--d:.12s"><div class="yr">2016</div><b>Adoption du RGPD</b><p>Le règlement est adopté le 27 avril 2016 par l'Union européenne.</p></div>
+    <div class="tl reveal tilt" style="--c:var(--accent);--d:.24s"><div class="yr">2018</div><b>Entrée en application</b><p>Le RGPD s'applique depuis le 25 mai 2018. La loi n° 2018-493 du 20 juin 2018 adapte ensuite le droit français.</p></div>
+  </div>
+  <h3 class="reveal" style="margin-top:46px;font-size:1.35rem">Des données différentes selon les compétences</h3>
+  <p class="lead reveal">Chaque niveau de collectivité traite les données liées à ses compétences. Quelques exemples :</p>
+  <div class="grid g3">
+    <div class="card reveal tilt"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>Commune</h3>
+      <p>La commune a la charge des écoles publiques établies sur son territoire.</p>
+      <p class="hint-kbd">Exemples de fichiers : inscriptions scolaires et périscolaires, cantine.</p>
+      <span class="ref">Code de l'éducation, art. L212-1 et s.</span></div>
+    <div class="card reveal tilt" style="--d:.12s"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Département</h3>
+      <p>Le département définit et met en oeuvre la politique d'action sociale. Il a aussi la charge des collèges et recrute leurs personnels techniques.</p>
+      <p class="hint-kbd">Exemples de fichiers : dossiers d'aide sociale, aide sociale à l'enfance, agents des collèges.</p>
+      <span class="ref">CASF, art. L121-1 ; Code de l'éducation, art. L213-2 et L213-2-1</span></div>
+    <div class="card reveal tilt" style="--d:.24s"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>Région</h3>
+      <p>La région a la charge des lycées. Elle y assure l'accueil, la restauration, l'hébergement et l'entretien général et technique.</p>
+      <p class="hint-kbd">Exemples de fichiers : demandes d'internat, restauration et hébergement des lycéens.</p>
+      <span class="ref">Code de l'éducation, art. L214-6</span></div>
+  </div>
+</div></section>
+
+<!-- 2. DONNEES -->
+<section id="donnees"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 2</span>
+    <h2>Donnée personnelle ou pas ? À vous de jouer</h2>
+    <p class="lead">Une donnée à caractère personnel, c'est toute information se rapportant à une personne physique identifiée ou identifiable, directement ou indirectement (nom, numéro d'identification, localisation, identifiant en ligne, etc.). Cliquez sur chaque carte pour vérifier.</p>
+    <span class="ref">RGPD, art. 4, point 1</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g3">
+    <div class="chip yes reveal"><span class="who">Commune</span>Le nom d'un parent sur une fiche d'inscription à la cantine de l'école<span class="ans"><b>Oui.</b> Il identifie directement une personne physique.</span></div>
+    <div class="chip yes reveal" style="--d:.08s"><span class="who">Commune</span>Une plaque d'immatriculation relevée par la police municipale<span class="ans"><b>Oui.</b> Elle permet d'identifier indirectement le titulaire du véhicule.</span></div>
+    <div class="chip no reveal" style="--d:.16s"><span class="who">Commune</span>Le nombre de places de la salle des fêtes<span class="ans"><b>Non.</b> Aucune personne n'est identifiable.</span></div>
+    <div class="chip yes reveal"><span class="who">Département</span>Le dossier d'une personne qui demande une aide sociale au département<span class="ans"><b>Oui.</b> Il concerne une personne identifiée. Ces dossiers peuvent aussi contenir des données sensibles, comme des données de santé (RGPD, art. 9).</span></div>
+    <div class="chip yes reveal" style="--d:.08s"><span class="who">Département</span>La fiche d'un agent technique recruté par le département pour un collège<span class="ans"><b>Oui.</b> Ce sont des données d'un agent identifié, que le département gère comme employeur.</span></div>
+    <div class="chip no reveal" style="--d:.16s"><span class="who">Département</span>Le budget total voté par l'assemblée délibérante<span class="ans"><b>Non.</b> Ce chiffre global ne se rapporte à aucune personne physique.</span></div>
+    <div class="chip yes reveal"><span class="who">Région</span>La demande d'internat d'un élève dans un lycée public<span class="ans"><b>Oui.</b> Elle identifie l'élève et souvent ses représentants légaux.</span></div>
+    <div class="chip yes reveal" style="--d:.08s"><span class="who">Toutes</span>L'image d'un passant filmé par une caméra de la collectivité<span class="ans"><b>Oui.</b> Une personne identifiable par son image est concernée.</span></div>
+    <div class="chip no reveal" style="--d:.16s"><span class="who">Région</span>Le nombre total de lycées publics de la région<span class="ans"><b>Non.</b> Ce chiffre ne se rapporte à aucune personne physique.</span></div>
+  </div>
+</div></section>
+
+<!-- 3. PRINCIPES -->
+<section id="principes"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 3</span>
+    <h2>Les 6 principes à retourner</h2>
+    <p class="lead">L'article 5 du RGPD fixe les règles de base de tout traitement. Cliquez sur une carte pour la retourner.</p>
+    <span class="ref">RGPD, art. 5</span>
+    <p class="hint-kbd">Au clavier : touche Tab pour passer d'une carte à l'autre, Entrée ou Espace pour la retourner.</p>
+  </div>
+  <div class="grid g3">
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">01</span><h3>Licéité, loyauté, transparence</h3><small>Retourner la carte</small></div><div class="face back">Les données sont traitées de manière licite, loyale et transparente. Pour une collectivité, la base légale est souvent l'exécution d'une mission d'intérêt public ou une obligation légale (art. 6).</div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">02</span><h3>Limitation des finalités</h3><small>Retourner la carte</small></div><div class="face back">Les données sont collectées pour des finalités déterminées, explicites et légitimes. Un fichier de la cantine ne sert pas à autre chose.</div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">03</span><h3>Minimisation</h3><small>Retourner la carte</small></div><div class="face back">On ne collecte que les données adéquates, pertinentes et limitées à ce qui est nécessaire.</div></div></div>
+    <div class="flip reveal"><div class="flip-in"><div class="face front"><span class="num">04</span><h3>Exactitude</h3><small>Retourner la carte</small></div><div class="face back">Les données sont exactes et tenues à jour. Les données inexactes sont effacées ou rectifiées sans tarder.</div></div></div>
+    <div class="flip reveal" style="--d:.08s"><div class="flip-in"><div class="face front"><span class="num">05</span><h3>Limitation de la conservation</h3><small>Retourner la carte</small></div><div class="face back">Les données ne sont pas conservées plus longtemps que nécessaire au regard des finalités.</div></div></div>
+    <div class="flip reveal" style="--d:.16s"><div class="flip-in"><div class="face front"><span class="num">06</span><h3>Intégrité et confidentialité</h3><small>Retourner la carte</small></div><div class="face back">Une sécurité appropriée protège les données contre l'accès non autorisé, la perte ou la destruction. Et le responsable doit pouvoir prouver tout cela (art. 5.2).</div></div></div>
+  </div>
+</div></section>
+
+<!-- 4. OBLIGATIONS -->
+<section id="obligations"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 4</span>
+    <h2>La check-list de la collectivité</h2>
+    <p class="lead">La collectivité est responsable des traitements qu'elle met en oeuvre. Cochez les obligations déjà en place dans votre collectivité pour voir la jauge monter.</p>
+  </div>
+  <div class="check" id="check">
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Désigner un délégué à la protection des données (DPO)</h3><p>Obligatoire pour toute autorité publique. Ses coordonnées sont publiées et communiquées à la CNIL.</p><span class="ref">RGPD, art. 37.1 a) et 37.7</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Tenir un registre des activités de traitement</h3><p>Finalités, catégories de personnes et de données, destinataires et, dans la mesure du possible, délais d'effacement et description des mesures de sécurité.</p><span class="ref">RGPD, art. 30</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Informer les personnes</h3><p>Identité du responsable, coordonnées du DPO, finalités, base légale, destinataires, durée de conservation, droits.</p><span class="ref">RGPD, art. 13 et 14</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Sécuriser les données</h3><p>Des mesures techniques et organisationnelles adaptées au risque.</p><span class="ref">RGPD, art. 32</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Encadrer les sous-traitants</h3><p>Un contrat avec chaque prestataire qui traite des données pour la collectivité. Celle-ci reste responsable.</p><span class="ref">RGPD, art. 28</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Mener une analyse d'impact (AIPD) si le risque est élevé</h3><p>Avant un traitement susceptible d'engendrer un risque élevé pour les droits et libertés des personnes.</p><span class="ref">RGPD, art. 35</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Penser protection des données dès la conception</h3><p>Dès la conception d'un projet et par défaut.</p><span class="ref">RGPD, art. 25</span></div></div>
+    <div class="item reveal"><div class="box"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Savoir gérer une violation de données</h3><p>Documenter toute violation et la notifier à la CNIL si nécessaire.</p><span class="ref">RGPD, art. 33 et 34</span></div></div>
+  </div>
+  <div class="meter"><div id="meterBar"></div></div>
+  <p class="meter-label" id="meterLabel" aria-live="polite">0 % de la check-list cochée</p>
+</div></section>
+
+<!-- 5. ROLE DU DPO -->
+<section id="dpo"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 5</span>
+    <h2>Le rôle du DPO, chef d'orchestre de la conformité</h2>
+    <p class="lead">Le délégué à la protection des données (DPD en français, DPO pour <i>Data Protection Officer</i>) est obligatoire pour toutes les collectivités territoriales, sans seuil de population. Il ne porte pas la conformité à la place de la collectivité : il l'aide à la construire et vérifie qu'elle tient.</p>
+    <span class="ref">RGPD, art. 37.1 a)</span>
+  </div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3><svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Ses missions</h3>
+      <ul class="list">
+        <li>Informer et conseiller l'exécutif et les agents sur leurs obligations.</li>
+        <li>Contrôler le respect du RGPD et du droit national, y compris la sensibilisation et la formation du personnel.</li>
+        <li>Conseiller sur les analyses d'impact (AIPD) et vérifier leur exécution.</li>
+        <li>Coopérer avec la CNIL et être son point de contact.</li>
+      </ul>
+      <span class="ref">RGPD, art. 39.1</span>
+    </div>
+    <div class="orbit-zone reveal" style="--d:.15s" aria-hidden="true">
+      <div class="orbit">
+        <div class="track"></div>
+        <div class="ring">
+        </div>
+        <div class="core">DPO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card reveal">
+      <h3><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Le point de contact de tous</h3>
+      <ul class="list">
+        <li>Les administrés peuvent le contacter pour toute question sur le traitement de leurs données et l'exercice de leurs droits (art. 38.4).</li>
+        <li>La collectivité indique comment le joindre sur ses formulaires et sur son site internet (CNIL).</li>
+        <li>Il est soumis au secret professionnel ou à une obligation de confidentialité (art. 38.5).</li>
+      </ul>
+    </div>
+    <div class="card reveal" style="--d:.12s">
+      <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6z"/></svg>Ses garanties</h3>
+      <ul class="list">
+        <li>Associé en temps utile à toutes les questions de protection des données (art. 38.1).</li>
+        <li>Doté des ressources nécessaires à ses missions (art. 38.2).</li>
+        <li>Rend compte directement au niveau le plus élevé, c'est-à-dire l'exécutif de la collectivité : maire, président du conseil départemental ou régional (art. 38.3, CNIL).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warn reveal">
+    <b>Attention aux conflits d'intérêts.</b> Selon la CNIL, le DPO ne doit pas décider des finalités ou des moyens des traitements, au risque d'être « juge et partie ». La fonction de directeur général des services lui paraît particulièrement problématique, et elle déconseille de désigner un conseiller municipal, qui participe structurellement aux décisions comme membre de l'assemblée délibérante.
+  </div>
+  <div class="card reveal types" style="margin-top:18px;height:auto">
+    <h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Trois façons d'avoir un DPO dans une collectivité</h3>
+    <div class="grid g3" style="margin-top:8px">
+      <div class="type"><b>Interne</b>Un agent titulaire ou contractuel de la collectivité.</div>
+      <div class="type"><b>Externe</b>Un prestataire (avocat, cabinet), via un contrat relevant de la commande publique.</div>
+      <div class="type"><b>Mutualisé</b>Un seul DPO pour plusieurs autorités publiques, compte tenu de leur structure et de leur taille (art. 37.3), avec une convention.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6. DEVENIR DPO -->
+<section id="devenir"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 6</span>
+    <h2>Comment devenir DPO ?</h2>
+    <p class="lead">Pas de concours, pas de diplôme imposé. Le RGPD demande des compétences, et la CNIL propose un moyen facultatif de les faire reconnaître. Faites défiler : le parcours s'allume étape par étape.</p>
+  </div>
+  <div class="path" id="path">
+    <div class="line"><i id="pathFill"></i></div>
+    <div class="step reveal"><div class="dot">1</div>
+      <h3>Réunir les qualités demandées par le RGPD</h3>
+      <p>Le délégué est désigné sur la base de ses qualités professionnelles et, en particulier, de ses connaissances spécialisées du droit et des pratiques en matière de protection des données, ainsi que de sa capacité à accomplir ses missions.</p>
+      <span class="ref">RGPD, art. 37.5</span>
+    </div>
+    <div class="step reveal"><div class="dot">2</div>
+      <h3>Aucun diplôme ni agrément n'est exigé</h3>
+      <p>Selon la CNIL, le RGPD n'impose pas de profil particulier. Le DPO peut venir du droit, de l'informatique ou d'un autre domaine. Une étude de 2020 citée par la CNIL donne cette répartition des profils :</p>
+      <div class="bars">
+        <div class="bar"><span>Informatique</span><div class="track2"><div class="fill" data-w="28" style="background:var(--teal)"></div></div><b>28 %</b></div>
+        <div class="bar"><span>Juridique</span><div class="track2"><div class="fill" data-w="28" style="background:var(--gold)"></div></div><b>28 %</b></div>
+        <div class="bar"><span>Autres horizons</span><div class="track2"><div class="fill" data-w="43" style="background:var(--accent)"></div></div><b>43 %</b></div>
+      </div>
+    </div>
+    <div class="step reveal"><div class="dot">3</div>
+      <h3>Se former, et continuer à se former</h3>
+      <p>La CNIL attend une expertise acquise notamment par la formation continue, adaptée à l'activité de l'organisme et à la sensibilité des traitements. Elle propose un MOOC gratuit et un guide pratique pour les délégués.</p>
+    </div>
+    <div class="step reveal"><div class="dot">4</div>
+      <h3>Bien connaître la collectivité</h3>
+      <p>Le DPO doit connaître l'organisme, ses traitements, ses systèmes d'information et ses besoins de sécurité, et savoir communiquer efficacement (CNIL).</p>
+    </div>
+    <div class="step reveal"><div class="dot">5</div>
+      <h3>Option : faire certifier ses compétences</h3>
+      <p>La certification des compétences du DPO est un mécanisme volontaire. Elle n'est pas obligatoire pour exercer. La CNIL ne la délivre pas elle-même : ce sont des organismes certificateurs agréés par la CNIL qui la délivrent après une épreuve écrite. Il n'est pas nécessaire d'être déjà désigné DPO pour se porter candidat.</p>
+      <span class="ref">Délibération CNIL n° 2018-318 du 20 septembre 2018</span>
+    </div>
+    <div class="step reveal"><div class="dot">6</div>
+      <h3>Être désigné et déclaré à la CNIL</h3>
+      <p>La collectivité désigne son DPO, publie ses coordonnées et les communique à la CNIL, via le téléservice dédié.</p>
+      <span class="ref">RGPD, art. 37.7</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7. PEUT / NE PEUT PAS -->
+<section id="peut"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 7</span>
+    <h2>Le DPO peut... ou ne peut pas ?</h2>
+    <p class="lead">Dix affirmations à trier. Pour chacune, décidez si le DPO peut le faire (ou si c'est vrai pour lui), ou non. La réponse s'appuie à chaque fois sur le RGPD ou la CNIL.</p>
+  </div>
+  <div class="game reveal" id="game">
+    <div class="game-top"><span id="gCount">Affirmation 1 sur 10</span><span id="gScore">Bonnes réponses : 0</span></div>
+    <div class="stmt" id="gStmt" aria-live="polite"></div>
+    <div class="game-btns" role="group" aria-label="Votre réponse">
+      <button class="gbtn can" data-v="1"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Il peut</button>
+      <button class="gbtn cannot" data-v="0"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Il ne peut pas</button>
+    </div>
+    <div class="gfeed" id="gFeed" aria-live="polite"></div>
+    <button class="btn" id="gNext" style="display:none;margin-top:16px">Suivante</button>
+    <div class="piles">
+      <div class="pile can"><h4>Il peut</h4><div id="pileCan"></div></div>
+      <div class="pile cannot"><h4>Il ne peut pas</h4><div id="pileCannot"></div></div>
+    </div>
+  </div>
+  <div class="warn reveal">
+    <b>Le point clé :</b> la CNIL précise que le délégué n'est pas personnellement responsable en cas de non-conformité de son organisme. La responsabilité reste celle de la collectivité, responsable de traitement, et ne peut pas lui être transférée par une délégation de pouvoir.
+  </div>
+</div></section>
+
+<!-- 8. DROITS -->
+<section id="droits"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 8</span>
+    <h2>Les droits des administrés</h2>
+    <p class="lead">La collectivité répond à une demande dans un délai d'un mois à compter de sa réception. Ce délai peut être prolongé de deux mois compte tenu de la complexité et du nombre de demandes, à condition d'en informer la personne dans le premier mois.</p>
+    <div class="delay"><span class="pill">1 mois</span><span>+</span><span class="pill alt">2 mois si complexe</span><span class="ref">RGPD, art. 12.3</span></div>
+  </div>
+  <div class="rights" id="rights">
+    <div class="right reveal"><button>Droit à l'information<span class="plus">+</span></button><div class="body">Savoir qui traite ses données, pourquoi, sur quelle base légale et pour combien de temps. <span class="ref">Art. 13 et 14</span></div></div>
+    <div class="right reveal"><button>Droit d'accès<span class="plus">+</span></button><div class="body">Obtenir la confirmation que des données sont traitées et en recevoir une copie. <span class="ref">Art. 15</span></div></div>
+    <div class="right reveal"><button>Droit de rectification<span class="plus">+</span></button><div class="body">Faire corriger des données inexactes ou compléter des données incomplètes. <span class="ref">Art. 16</span></div></div>
+    <div class="right reveal"><button>Droit à l'effacement<span class="plus">+</span></button><div class="body">Obtenir l'effacement dans les cas prévus. Ce droit ne s'applique pas lorsque le traitement est nécessaire au respect d'une obligation légale ou à une mission d'intérêt public. <span class="ref">Art. 17</span></div></div>
+    <div class="right reveal"><button>Droit à la limitation<span class="plus">+</span></button><div class="body">Geler temporairement l'utilisation de ses données dans certains cas, par exemple pendant la vérification de leur exactitude. <span class="ref">Art. 18</span></div></div>
+    <div class="right reveal"><button>Droit d'opposition<span class="plus">+</span></button><div class="body">S'opposer, pour des raisons tenant à sa situation particulière, à un traitement fondé sur une mission d'intérêt public, sauf motifs légitimes et impérieux du responsable. <span class="ref">Art. 21</span></div></div>
+    <div class="right reveal"><button>Droit d'introduire une réclamation<span class="plus">+</span></button><div class="body">Saisir une autorité de contrôle, en France la CNIL. <span class="ref">Art. 77</span></div></div>
+  </div>
+</div></section>
+
+<!-- 9. VIOLATION -->
+<section id="violation"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 9</span>
+    <h2>Fuite de données : le chrono tourne</h2>
+    <p class="lead">Un ordinateur volé, un courriel envoyé au mauvais destinataire, un rançongiciel... En cas de violation de données, la collectivité doit réagir vite.</p>
+  </div>
+  <div class="alarm reveal" id="alarm">
+    <div class="clock">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,.15)" stroke-width="10" fill="none"/><circle id="arc" cx="60" cy="60" r="52" stroke="#f3a712" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <div class="val" id="hours" aria-hidden="true">72 h</div><span class="sr-only" id="clockSr" aria-live="polite"></span>
+    </div>
+    <div>
+      <h3 style="font-size:1.45rem">72 heures pour notifier la CNIL</h3>
+      <p>Le responsable notifie la violation à la CNIL dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance, sauf si elle n'est pas susceptible d'engendrer un risque pour les droits et libertés des personnes. <span class="ref">RGPD, art. 33</span></p>
+      <div class="steps3">
+        <div><b>1.</b> Documenter toute violation, même non notifiée (art. 33.5).</div>
+        <div><b>2.</b> Notifier la CNIL si un risque existe (art. 33.1).</div>
+        <div><b>3.</b> Informer les personnes concernées si le risque est élevé (art. 34).</div>
+      </div>
+      <button class="btn" id="startClock">Lancer le compte à rebours</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10. SANCTIONS -->
+<section id="sanctions"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 10</span>
+    <h2>Et si la collectivité ne respecte pas les règles ?</h2>
+    <p class="lead">L'article 20 de la loi Informatique et Libertés organise les mesures que peut prendre la CNIL. L'amende administrative est exclue uniquement lorsque le traitement est mis en oeuvre par l'État : une collectivité territoriale peut donc être sanctionnée financièrement.</p>
+    <span class="ref">Loi n° 78-17, art. 20</span>
+  </div>
+  <div class="grid g3">
+    <div class="lvl reveal tilt" style="background:var(--teal)"><span class="big">Étape 1</span>Le président de la CNIL peut rappeler ses obligations légales au responsable ou le mettre en demeure de se mettre en conformité (art. 20, III).</div>
+    <div class="lvl reveal tilt" style="background:var(--gold);color:var(--ink);--d:.12s"><span class="big">Étape 2</span>La formation restreinte peut prononcer un rappel à l'ordre, une injonction (avec astreinte jusqu'à 100 000 euros par jour), une limitation ou une interdiction du traitement (art. 20, IV).</div>
+    <div class="lvl reveal tilt" style="background:var(--accent);--d:.24s"><span class="big"><span class="counter" data-to="20">0</span> M€</span>Plafond de l'amende administrative pour les manquements les plus graves, 10 millions d'euros pour les autres (art. 20, IV, 7°).</div>
+  </div>
+</div></section>
+
+<!-- 11. QUIZ -->
+<section id="quiz"><div class="wrap">
+  <div class="reveal">
+    <span class="kicker">Chapitre 11</span>
+    <h2>Le quiz final</h2>
+    <p class="lead">Neuf questions pour vérifier que tout est bien rentré.</p>
+  </div>
+  <div class="quiz reveal" id="quizBox" aria-live="polite"></div>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol>
+    <li>Règlement (UE) 2016/679 du 27 avril 2016 (RGPD), texte officiel en français, EUR-Lex : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" target="_blank" rel="noopener">https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679</a></li>
+    <li>CNIL, texte intégral du RGPD, par chapitre : <a href="https://www.cnil.fr/fr/reglement-europeen-protection-donnees" target="_blank" rel="noopener">https://www.cnil.fr/fr/reglement-europeen-protection-donnees</a></li>
+    <li>Constitution du 4 octobre 1958, article 72, Légifrance : <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000571356</a></li>
+    <li>Code de l'éducation, articles L212-1 et suivants (communes), L213-2 et L213-2-1 (départements, collèges), L214-6 (régions, lycées), Légifrance : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006071191</a></li>
+    <li>Code de l'action sociale et des familles, article L121-1 (département et action sociale), Légifrance : <a href="https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074069" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074069</a></li>
+    <li>Ministère de l'Éducation nationale, « Le rôle des collectivités territoriales dans le service public de l'éducation » : <a href="https://www.education.gouv.fr/le-role-des-collectivites-territoriales-dans-le-service-public-de-l-education-8138" target="_blank" rel="noopener">https://www.education.gouv.fr/le-role-des-collectivites-territoriales-dans-le-service-public-de-l-education-8138</a></li>
+    <li>Loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, Légifrance : <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000886460</a></li>
+    <li>Loi n° 78-17, article 20 (mesures correctrices et sanctions), Légifrance : <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037822794" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037822794</a></li>
+    <li>Loi n° 2018-493 du 20 juin 2018 relative à la protection des données personnelles, titre IV sur les collectivités territoriales, Légifrance : <a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000037085977" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000037085977</a></li>
+    <li>Ordonnance n° 2018-1125 du 12 décembre 2018, Légifrance : <a href="https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000037800507" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000037800507</a></li>
+    <li>Délibération CNIL n° 2018-317 du 20 septembre 2018 (référentiel d'agrément des organismes certificateurs du DPO), Légifrance : <a href="https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000037487565" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/cnil/id/CNILTEXT000037487565</a></li>
+    <li>Délibération CNIL n° 2018-318 du 20 septembre 2018 (référentiel de certification des compétences du DPO), version consolidée : <a href="https://www.cnil.fr/sites/cnil/files/2023-08/deliberation_n2018-318_du_20_septembre_2018_consolidee.pdf" target="_blank" rel="noopener">https://www.cnil.fr/sites/cnil/files/2023-08/deliberation_n2018-318_du_20_septembre_2018_consolidee.pdf</a></li>
+    <li>Loi n° 2024-449 du 21 mai 2024, article 48 (article 1er-1 de la loi n° 2004-575 sur les mentions d'identification des éditeurs), Légifrance : <a href="https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049563632" target="_blank" rel="noopener">https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049563632</a></li>
+    <li>CNIL, « Collectivités territoriales » : <a href="https://www.cnil.fr/fr/thematiques/collectivites-territoriales" target="_blank" rel="noopener">https://www.cnil.fr/fr/thematiques/collectivites-territoriales</a></li>
+    <li>CNIL, « Désigner un délégué à la protection des données dans une collectivité » : <a href="https://www.cnil.fr/fr/designer-un-delegue-la-protection-des-donnees-dans-une-collectivite" target="_blank" rel="noopener">https://www.cnil.fr/fr/designer-un-delegue-la-protection-des-donnees-dans-une-collectivite</a></li>
+    <li>CNIL, « Devenir délégué à la protection des données » : <a href="https://www.cnil.fr/fr/le-delegue-la-protection-des-donnees-dpo/devenir-delegue-la-protection-des-donnees" target="_blank" rel="noopener">https://www.cnil.fr/fr/le-delegue-la-protection-des-donnees-dpo/devenir-delegue-la-protection-des-donnees</a></li>
+    <li>CNIL, « La certification des compétences du délégué à la protection des données » : <a href="https://www.cnil.fr/fr/certification-des-competences-du-dpo-la-cnil-adopte-deux-referentiels" target="_blank" rel="noopener">https://www.cnil.fr/fr/certification-des-competences-du-dpo-la-cnil-adopte-deux-referentiels</a></li>
+    <li>CNIL, liste des organismes agréés pour la certification : <a href="https://www.cnil.fr/fr/organismes-agrees-certification" target="_blank" rel="noopener">https://www.cnil.fr/fr/organismes-agrees-certification</a></li>
+    <li>CNIL, « DPO : identifier et gérer les conflits d'intérêts » : <a href="https://www.cnil.fr/fr/dpo-identifier-gerer-conflits-interets" target="_blank" rel="noopener">https://www.cnil.fr/fr/dpo-identifier-gerer-conflits-interets</a></li>
+    <li>CNIL, téléservice de désignation du DPO : <a href="https://www.cnil.fr/fr/designation-dpo" target="_blank" rel="noopener">https://www.cnil.fr/fr/designation-dpo</a></li>
+    <li>CNIL, guide pratique « Délégués à la protection des données » : <a href="https://www.cnil.fr/sites/cnil/files/atoms/files/guide_pratique_rgpd_-_delegues_a_la_protection_des_donnees.pdf" target="_blank" rel="noopener">https://www.cnil.fr/sites/cnil/files/atoms/files/guide_pratique_rgpd_-_delegues_a_la_protection_des_donnees.pdf</a></li>
+    <li>CNIL, guide de sensibilisation au RGPD pour les collectivités territoriales : <a href="https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide-collectivite-territoriale.pdf" target="_blank" rel="noopener">https://www.cnil.fr/sites/cnil/files/atoms/files/cnil-guide-collectivite-territoriale.pdf</a></li>
+    <li>Vie-publique.fr, « L'essentiel de la loi du 20 juin 2018 » : <a href="https://www.vie-publique.fr/loi/20787-loi-relative-la-protection-des-donnees-personnelles-cnil-rgpd" target="_blank" rel="noopener">https://www.vie-publique.fr/loi/20787-loi-relative-la-protection-des-donnees-personnelles-cnil-rgpd</a></li>
+  </ol>
+
+  <details class="legal" id="mentions">
+    <summary>Mentions légales</summary>
+    <div class="legal-body">
+      <p><b>Éditeur et directeur de la publication :</b> Shams Guettaf, à titre non professionnel. Ses éléments d'identification personnelle ont été communiqués à l'hébergeur.</p>
+      <p><b>Hébergeur :</b> GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Téléphone : +1 877 448 4820. <a href="https://pages.github.com" target="_blank" rel="noopener">pages.github.com</a></p>
+      <p><b>Données personnelles :</b> cette page ne collecte aucune donnée, ne dépose aucun cookie et ne charge aucune ressource extérieure. Les réponses aux jeux restent dans le navigateur. L'hébergeur indique que l'adresse IP des visiteurs d'un site GitHub Pages est enregistrée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">documentation GitHub Pages</a>).</p>
+      <p><b>Contenu :</b> document de sensibilisation, qui ne remplace ni les textes officiels ni l'avis du délégué à la protection des données de la collectivité. Seuls les textes publiés sur Légifrance et EUR-Lex font foi. Les liens externes relèvent de la responsabilité de leurs éditeurs.</p>
+      <p class="legal-ref">Mentions établies conformément à l'article 1er-1 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique.</p>
+    </div>
+  </details>
+
+  <div class="bottom">
+    <span>Document mis à jour le 1er décembre 2026 à partir des textes en vigueur à cette date.</span>
+    <a href="#" style="color:inherit">Retour en haut</a>
+  </div>
+</div></footer>
+
+<button id="toTop" aria-label="Retour en haut"><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Titre tapé à la machine
+const words=["sans prise de tête","en clair","pour les agents","pour les élus"];
+let wi=0,ci=0,del=false;const typed=$('#typed');
+(function type(){const w=words[wi];typed.textContent=w.slice(0,ci);
+  if(!del&&ci<w.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1800)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;wi=(wi+1)%words.length;setTimeout(type,300)}})();
+
+// Pluie de bits
+const bits=$('#bits');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='bit';
+  s.textContent=Math.random()>.5?'1':'0';s.style.left=Math.random()*100+'%';
+  s.style.fontSize=(10+Math.random()*18)+'px';s.style.animationDuration=(6+Math.random()*10)+'s';
+  s.style.animationDelay=(-Math.random()*12)+'s';bits.appendChild(s)}
+
+// Satellites de l'orbite, placés en cercle
+(function(){const ring=$('.ring');ring.innerHTML='';
+  ['L\'exécutif','Les agents','La CNIL','Les administrés'].forEach((t,i)=>{
+    const a=i*Math.PI/2-Math.PI/2,r=44;const d=document.createElement('div');d.className='sat';
+    d.style.left=(50+r*Math.cos(a))+'%';d.style.top=(50+r*Math.sin(a))+'%';
+    d.innerHTML='<span>'+t+'</span>';ring.appendChild(d)})})();
+
+// Défilement : barre, menu actif, bouton haut, parcours
+const bar=$('#progress'),toTop=$('#toTop'),navLinks=$$('nav a');
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){const h=document.documentElement;
+  bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  toTop.classList.toggle('show',h.scrollTop>600);
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<120)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  const p=$('#path').getBoundingClientRect(),vh=innerHeight;
+  const ratio=Math.min(1,Math.max(0,(vh*.6-p.top)/p.height));
+  $('#pathFill').style.height=(ratio*100)+'%';
+  $$('#path .step').forEach(st=>st.classList.toggle('lit',st.getBoundingClientRect().top<vh*.6))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('a[href="#mentions"]').forEach(a=>a.addEventListener('click',()=>$('#mentions').open=true));
+
+// Apparition au défilement, compteurs, barres
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.classList.add('on');
+  e.target.querySelectorAll('.counter').forEach(countUp);
+  e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');
+  io.unobserve(e.target)}),{threshold:.15});
+$$('.reveal').forEach(el=>io.observe(el));
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=to)clearInterval(t)},60)}
+
+// Inclinaison 3D au survol
+if(!reduce)$$('.tilt').forEach(c=>{
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*8}deg) rotateY(${x*8}deg) translateY(-4px)`});
+  c.addEventListener('mouseleave',()=>c.style.transform='')});
+
+// Effet d'onde sur les boutons
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;
+  const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='ripple';
+  const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  b.appendChild(s);setTimeout(()=>s.remove(),650)});
+
+// Détecteur, cartes, accordéon
+$$('.chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+$$('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('turned')));
+$$('.right button').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+
+// Accessibilité clavier et lecteurs d'écran
+function activable(el,role,onAct){el.setAttribute('tabindex','0');el.setAttribute('role',role);
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onAct()}})}
+$$('.chip').forEach(c=>{const ans=c.querySelector('.ans');ans.id=ans.id||('ans'+Math.random().toString(36).slice(2));
+  c.setAttribute('aria-expanded','false');c.setAttribute('aria-controls',ans.id);
+  activable(c,'button',()=>c.click());
+  new MutationObserver(()=>c.setAttribute('aria-expanded',c.classList.contains('open'))).observe(c,{attributes:true,attributeFilter:['class']})});
+$$('.flip').forEach(f=>{const fr=f.querySelector('.front'),bk=f.querySelector('.back');
+  f.setAttribute('aria-label',fr.querySelector('h3').textContent+' : retourner la carte');
+  const sync=()=>{const t=f.classList.contains('turned');f.setAttribute('aria-pressed',t);fr.setAttribute('aria-hidden',t);bk.setAttribute('aria-hidden',!t);bk.setAttribute('aria-live','polite')};
+  activable(f,'button',()=>f.click());sync();
+  new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['class']})});
+$$('#check .item').forEach(i=>{i.setAttribute('aria-checked','false');
+  i.setAttribute('aria-label',i.querySelector('h3').textContent);
+  activable(i,'checkbox',()=>i.click());
+  new MutationObserver(()=>i.setAttribute('aria-checked',i.classList.contains('done'))).observe(i,{attributes:true,attributeFilter:['class']})});
+$$('.right button').forEach(b=>{const body=b.nextElementSibling;body.id='r'+Math.random().toString(36).slice(2);
+  b.setAttribute('aria-controls',body.id);b.setAttribute('aria-expanded','false');
+  b.querySelector('.plus').setAttribute('aria-hidden','true');
+  b.addEventListener('click',()=>b.setAttribute('aria-expanded',b.parentElement.classList.contains('open')))});
+$$('.ring,.orbit-zone').forEach(e=>e.setAttribute('aria-hidden','true'));
+
+// Check-list
+const items=$$('#check .item');
+items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
+  const p=Math.round(items.filter(x=>x.classList.contains('done')).length/items.length*100);
+  $('#meterBar').style.width=p+'%';
+  $('#meterLabel').textContent=p+' % de la check-list cochée'+(p===100?' : bravo, la collectivité est sur la bonne voie.':'')}));
+
+// Chrono 72 h (symbolique, 7 secondes)
+$('#startClock').addEventListener('click',function(){
+  const arc=$('#arc'),val=$('#hours'),C=326.7,al=$('#alarm');let h=72;this.disabled=true;$('#clockSr').textContent='Compte à rebours lancé.';arc.style.stroke='#f3a712';
+  const t=setInterval(()=>{h--;val.textContent=h+' h';arc.style.strokeDashoffset=C*(1-h/72);
+    if(h<=24)arc.style.stroke='#e4572e';
+    if(h<=0){clearInterval(t);val.textContent='CNIL';$('#clockSr').textContent='Les 72 heures sont écoulées : la CNIL aurait dû être notifiée.';al.classList.add('ringing');this.disabled=false;this.textContent='Recommencer';
+      setTimeout(()=>{al.classList.remove('ringing');arc.style.strokeDashoffset=0;val.textContent='72 h'},2500)}},100)});
+
+// Jeu peut / ne peut pas
+const G=[
+ {s:"Conseiller l'exécutif sur la conformité d'un nouveau logiciel de la collectivité.",v:1,e:"Informer et conseiller le responsable de traitement fait partie de ses missions (RGPD, art. 39.1 a)."},
+ {s:"Décider à quoi servira un fichier et quelles données y figureront.",v:0,e:"Déterminer les finalités et les moyens d'un traitement le placerait en conflit d'intérêts : il serait juge et partie (CNIL, RGPD art. 38.6)."},
+ {s:"Recevoir un administré qui veut savoir comment ses données sont utilisées.",v:1,e:"Les personnes concernées peuvent prendre contact avec le DPO pour toute question relative au traitement de leurs données et à l'exercice de leurs droits (RGPD, art. 38.4)."},
+ {s:"Recevoir des instructions de sa hiérarchie sur la façon d'exercer ses missions.",v:0,e:"Le responsable de traitement veille à ce que le DPO ne reçoive aucune instruction en ce qui concerne l'exercice de ses missions (RGPD, art. 38.3)."},
+ {s:"Exercer d'autres fonctions dans la collectivité.",v:1,e:"Il peut exécuter d'autres missions et tâches, à condition qu'elles n'entraînent pas de conflit d'intérêts (RGPD, art. 38.6)."},
+ {s:"Être sanctionné parce qu'il a signalé un manquement.",v:0,e:"Il ne peut être relevé de ses fonctions ou pénalisé pour l'exercice de ses missions (RGPD, art. 38.3). La CNIL précise que cela couvre aussi la simple menace."},
+ {s:"Être tenu personnellement responsable si la collectivité n'est pas conforme.",v:0,e:"La CNIL précise que le délégué n'est pas personnellement responsable : la responsabilité incombe au responsable de traitement et ne peut lui être transférée par délégation de pouvoir."},
+ {s:"Contacter la CNIL pour lui demander conseil.",v:1,e:"Il coopère avec la CNIL et peut la consulter sur tout sujet (RGPD, art. 39.1 d et e). Son obligation de confidentialité ne l'en empêche pas (CNIL)."},
+ {s:"Représenter la collectivité devant les tribunaux dans un litige de données, dans le cadre de son contrat de service de DPO.",v:0,e:"Pour un DPO externe, la CNIL indique que ce cumul est, dans tous les cas, interdit."},
+ {s:"Être exercé par un prestataire extérieur à la collectivité.",v:1,e:"Le DPO peut être un membre du personnel ou exercer ses missions sur la base d'un contrat de service (RGPD, art. 37.6)."}
+];
+let gi=0,gs=0;
+function gRender(){const it=G[gi];$('#gCount').textContent=`Affirmation ${gi+1} sur ${G.length}`;
+  const st=$('#gStmt');st.classList.add('out');
+  setTimeout(()=>{st.textContent=it.s;st.classList.remove('out')},200);
+  $$('.gbtn').forEach(b=>b.disabled=false);$('#gFeed').className='gfeed';$('#gNext').style.display='none'}
+$$('.gbtn').forEach(b=>b.addEventListener('click',()=>{const it=G[gi],ok=(+b.dataset.v===it.v);
+  if(ok)gs++;$('#gScore').textContent='Bonnes réponses : '+gs;
+  $$('.gbtn').forEach(x=>x.disabled=true);
+  const f=$('#gFeed');f.innerHTML=(ok?'<b>Bien vu.</b> ':'<b>Raté.</b> ')+it.e;f.className='gfeed show';
+  const d=document.createElement('div');d.textContent=it.s;$(it.v?'#pileCan':'#pileCannot').appendChild(d);
+  const n=$('#gNext');n.style.display='inline-flex';setTimeout(()=>n.focus(),50);
+  if(gi===G.length-1){n.textContent='Rejouer';n.onclick=()=>{gi=0;gs=0;$('#gScore').textContent='Bonnes réponses : 0';$('#pileCan').innerHTML='';$('#pileCannot').innerHTML='';n.textContent='Suivante';gRender()}}
+  else n.onclick=()=>{gi++;gRender();setTimeout(()=>$('.gbtn.can').focus(),250)}}));
+gRender();
+
+// Quiz final
+const Q=[
+ {q:"Une petite commune de 800 habitants doit-elle désigner un DPO ?",o:["Non, seulement au-delà de 3 500 habitants","Oui, toute autorité publique y est tenue","Seulement si elle a une police municipale"],a:1,e:"L'article 37.1 a) du RGPD impose un DPO à toute autorité publique, sans seuil de taille."},
+ {q:"Un département doit-il désigner un DPO ?",o:["Non, seules les communes y sont tenues","Oui, comme toute autorité publique","Seulement s'il gère des collèges"],a:1,e:"L'article 37.1 a) du RGPD vise toute autorité publique : communes, départements, régions et autres collectivités."},
+ {q:"Plusieurs collectivités peuvent-elles partager le même DPO ?",o:["Oui, compte tenu de leur structure et de leur taille","Non, c'est interdit","Uniquement dans le même département"],a:0,e:"L'article 37.3 du RGPD permet de désigner un seul délégué pour plusieurs autorités publiques."},
+ {q:"Faut-il un diplôme précis pour devenir DPO ?",o:["Oui, un master en droit","Oui, la certification CNIL est obligatoire","Non, aucun diplôme n'est exigé"],a:2,e:"Le RGPD exige des qualités professionnelles et des connaissances spécialisées (art. 37.5), sans diplôme imposé. La certification est volontaire."},
+ {q:"Qui délivre la certification des compétences du DPO ?",o:["La CNIL directement","Des organismes certificateurs agréés par la CNIL","La préfecture"],a:1,e:"La CNIL ne délivre pas elle-même la certification : elle agrée des organismes certificateurs."},
+ {q:"Dans quel délai notifier une violation de données à la CNIL ?",o:["Un mois","72 heures au plus tard si possible","Avant la fin de l'année"],a:1,e:"Article 33 du RGPD : dans les meilleurs délais et, si possible, 72 heures au plus tard après en avoir pris connaissance."},
+ {q:"Combien de temps a la collectivité pour répondre à une demande d'accès ?",o:["Un mois, prolongeable de deux mois","Une semaine","Six mois"],a:0,e:"Article 12.3 du RGPD : un mois, prolongeable de deux mois si la demande est complexe, en informant la personne."},
+ {q:"La CNIL peut-elle infliger une amende à une collectivité territoriale ?",o:["Non, les collectivités en sont exemptées","Oui, seul l'État est exclu de l'amende","Uniquement à l'élu responsable, à titre personnel"],a:1,e:"L'article 20 de la loi n° 78-17 exclut l'amende administrative seulement lorsque le traitement est mis en oeuvre par l'État."},
+ {q:"Le DPO est-il personnellement responsable si la collectivité n'est pas conforme ?",o:["Oui, c'est son rôle","Non, la responsabilité reste celle de la collectivité","Seulement s'il est externe"],a:1,e:"La CNIL précise que le délégué n'est pas personnellement responsable : la responsabilité incombe au responsable de traitement."}
+];
+let qi=0,score=0;const box=$('#quizBox');
+function confetti(){const c=['#e4572e','#f3a712','#1b998b','#14213d'];
+  for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
+    s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
+    box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
+function render(){
+  if(qi>=Q.length){box.innerHTML=`<div class="score"><div class="big">${score}/${Q.length}</div><p>${score===Q.length?"Sans faute. Vous pourriez presque postuler comme DPO.":score>=7?"Très bien, les bases sont solides.":"Un petit tour dans les chapitres et ce sera parfait."}</p><button class="btn" id="replay">Rejouer</button></div>`;
+    $('#replay').onclick=()=>{qi=0;score=0;render()};if(score>=7&&!reduce)confetti();return}
+  const it=Q[qi];
+  box.innerHTML=`<div class="q-head"><span>Question ${qi+1} sur ${Q.length}</span><span>Score : ${score}</span></div><div class="q-bar"><i style="width:${qi/Q.length*100}%"></i></div><div class="q-text">${it.q}</div><div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="explain"></div><button class="btn" style="display:none">Question suivante</button>`;
+  box.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+    const i=+b.dataset.i;box.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+    box.querySelectorAll('.opt')[it.a].classList.add('good');
+    if(i===it.a)score++;else b.classList.add('bad');
+    const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
+    const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
+render();
+</script>
+</body>
+</html>
