@@ -82,7 +82,8 @@ th{background:#efede6;color:var(--navy)}
 footer{background:var(--navy);color:#c9cfdc;padding:22px 20px;font-size:.85rem}
 footer a{color:var(--gold2)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media print{header,nav,footer,.noprint,.btn{display:none!important}section.tool{display:none!important}section.tool.print{display:block!important}body{background:#fff}.card{border:0;padding:0}}
+.cr-pdf{display:none}
+@media print{.cr-pdf{display:block!important;font-size:4px;line-height:4px;color:#fff!important;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}header,nav,footer,.noprint,.btn{display:none!important}section.tool{display:none!important}section.tool.print{display:block!important}body{background:#fff}.card{border:0;padding:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -335,6 +336,7 @@ footer a{color:var(--gold2)}
   <p>Références : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" rel="noopener noreferrer">texte officiel du RGPD</a> - <a href="https://www.cnil.fr/fr/collectivites-territoriales" rel="noopener noreferrer">CNIL, espace collectivités</a> - <a href="./">guide animé</a>.</p>
  </div>
 </footer>
+<div class="cr-pdf" aria-hidden="true">Document généré avec la boîte à outils « Le RGPD dans les collectivités » - Conception et réalisation : Shams GUETTAF - https://shamsetdean.github.io/rgpd/</div>
 
 <script>
 (function(){
@@ -385,6 +387,10 @@ function show(t){curTab=t;track(LABELS[t]||t);$$("nav.tabs button").forEach(func
 $$("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
 var h=location.hash.slice(1);if(h&&$("#t-"+h))show(h);else track(LABELS.accueil);
+/* impression et PDF : titre du document (propriété Titre du PDF) et onglet courant imprimé par défaut */
+var baseTitle=document.title;
+window.addEventListener("beforeprint",function(){if(!$("section.tool.print")){var s=$("#t-"+curTab);if(s)s.classList.add("print","autoprint")}document.title=(LABELS[curTab]||"Accueil")+" - Boîte à outils RGPD - Shams GUETTAF"});
+window.addEventListener("afterprint",function(){document.title=baseTitle;$$("section.autoprint").forEach(function(s){s.classList.remove("print","autoprint")})});
 $$("[data-print]").forEach(function(b){b.addEventListener("click",function(){var s=$("#t-"+b.dataset.print);s.classList.add("print");track("Impression",LABELS[b.dataset.print]);window.print();setTimeout(function(){s.classList.remove("print")},500)})});
 
 /* ================= 1. DIAGNOSTIC ================= */
