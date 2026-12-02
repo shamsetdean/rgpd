@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Le RGPD dans les collectivités : le guide animé</title>
+<meta name="author" content="Shams GUETTAF">
 <meta name="description" content="Guide animé sur le RGPD dans les collectivités territoriales : obligations, rôle du DPO, comment le devenir, droits des administrés. Chaque point renvoie aux textes officiels.">
 <meta name="theme-color" content="#14213d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -293,6 +294,12 @@
     *,*::before,*::after{animation:none!important;transition:none!important}
     .reveal{opacity:1;transform:none}
     .shield .draw{stroke-dashoffset:0}
+  }
+  /* Impression et PDF : contenu animé affiché en entier, crédit discret en fin de document */
+  .cr-pdf{display:none}
+  @media print{
+    .reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .cr-pdf{display:block!important;font-size:4px;line-height:4px;color:#fff!important;margin-top:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 </head>
@@ -871,6 +878,13 @@ function render(){
     const ex=box.querySelector('.explain');ex.className='explain show';ex.innerHTML=(i===it.a?'<b>Exact.</b> ':'<b>Pas tout à fait.</b> ')+it.e;
     const n=box.querySelector('.btn');n.style.display='inline-flex';n.onclick=()=>{qi++;render();const f=box.querySelector('.opt');if(f)f.focus()};n.focus()}))}
 render();
+</script>
+<div class="cr-pdf" aria-hidden="true">Document généré à partir du guide « Le RGPD dans les collectivités » - Conception et réalisation : Shams GUETTAF - https://shamsetdean.github.io/rgpd/</div>
+<script>
+// Impression et PDF : animations terminées, compteurs à leur valeur finale, titre du document (propriété Titre du PDF)
+(function(){var t0=document.title;
+window.addEventListener('beforeprint',function(){document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('on')});document.querySelectorAll('.counter').forEach(function(c){c.dataset.done=1;c.textContent=c.dataset.to});document.querySelectorAll('.fill').forEach(function(f){if(f.dataset.w)f.style.width=f.dataset.w+'%'});document.title=t0+' - Shams GUETTAF'});
+window.addEventListener('afterprint',function(){document.title=t0});})();
 </script>
 </body>
 </html>
