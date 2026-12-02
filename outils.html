@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Shams GUETTAF">
+<meta name="description" content="Boîte à outils RGPD pour les collectivités : auto-diagnostic, registre des traitements, mentions d'information, demandes de droits, violations de données, AIPD, contrats de sous-traitance.">
+<meta name="theme-color" content="#14213d">
+<!-- MESURE D'AUDIENCE : pour l'activer, remplacer connect-src 'none' par l'adresse du serveur Matomo
+     (exemple : connect-src https://stats.exemple.fr) et renseigner MATOMO dans le script en bas de page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Boîte à outils RGPD des collectivités</title>
+<style>
+:root{--navy:#14213d;--navy2:#1f2f57;--gold:#c9a227;--gold2:#f4e3a6;--red:#b3261e;--green:#1e7b4a;--orange:#b86e00;--bg:#f6f5f1;--card:#fff;--txt:#1b1b1b;--mut:#5b6170;--line:#dcd9cf;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.55}
+a{color:var(--navy2)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+header{background:var(--navy);color:#fff;padding:28px 20px 0}
+.wrap{max-width:1100px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:clamp(1.5rem,3vw,2.2rem)}
+header h1 span{color:var(--gold)}
+header p{margin:0 0 18px;color:#d7dbe6;max-width:760px}
+.back{color:var(--gold2);font-size:.9rem;text-decoration:none}
+.back:hover{text-decoration:underline}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs button{background:transparent;border:0;color:#d7dbe6;padding:12px 14px;font:inherit;font-size:.92rem;cursor:pointer;border-radius:10px 10px 0 0;white-space:nowrap}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--navy);font-weight:700}
+nav.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+main{padding:24px 20px 60px}
+section.tool{display:none}section.tool.on{display:block}
+h2{color:var(--navy);margin:.2em 0 .3em;font-size:1.5rem}
+h3{color:var(--navy);margin:1.2em 0 .4em;font-size:1.1rem}
+.lead{color:var(--mut);margin-top:0;max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+.grid{display:grid;gap:14px}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+.hint{font-weight:400;color:var(--mut);font-size:.82rem;display:block}
+input[type=text],input[type=email],input[type=date],input[type=datetime-local],input[type=url],select,textarea{width:100%;padding:9px 10px;border:1px solid #bfbcb2;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold2);border-color:var(--navy)}
+.btn{display:inline-block;text-decoration:none;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-size:.92rem;cursor:pointer;margin:4px 4px 4px 0}
+.btn:hover{background:var(--navy2)}
+.btn.gold{background:var(--gold);color:var(--navy);font-weight:700}
+.btn.ghost{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.danger{background:var(--red)}
+.btn.sm{padding:5px 10px;font-size:.82rem}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q p{margin:0 0 6px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{font-weight:400;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:4px 12px;cursor:pointer;background:#fafaf7}
+.opts input{accent-color:var(--navy)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-weight:400}
+.check input{margin-top:4px;accent-color:var(--navy);width:18px;height:18px;flex:none}
+.gauge{height:14px;background:#e9e6dc;border-radius:10px;overflow:hidden;margin:8px 0}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e0b93a);width:0;transition:width .4s}
+.score{font-size:2.2rem;font-weight:800;color:var(--navy)}
+.pill{display:inline-block;padding:2px 10px;border-radius:12px;font-size:.8rem;font-weight:700}
+.p-ok{background:#dff2e6;color:var(--green)}.p-warn{background:#fdf0d5;color:var(--orange)}.p-ko{background:#f9dedc;color:var(--red)}.p-info{background:#e3e8f4;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efede6;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.out{white-space:pre-wrap;background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:14px;font-size:.92rem}
+.alert{border-left:5px solid var(--gold);background:#fffaf0;padding:12px 14px;border-radius:6px;margin:12px 0}
+.alert.red{border-color:var(--red);background:#fdf3f2}
+.alert.green{border-color:var(--green);background:#f1faf4}
+.timer{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.small{font-size:.85rem;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.home{display:grid;gap:14px}
+@media(min-width:760px){.home{grid-template-columns:repeat(3,1fr)}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;font:inherit;cursor:pointer;border-top:4px solid var(--gold)}
+.tile:hover{box-shadow:0 4px 14px rgba(20,33,61,.12)}
+.tile strong{display:block;color:var(--navy);font-size:1.02rem;margin-bottom:4px}
+.tile span{color:var(--mut);font-size:.88rem}
+footer{background:var(--navy);color:#c9cfdc;padding:22px 20px;font-size:.85rem}
+footer a{color:var(--gold2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{header,nav,footer,.noprint,.btn{display:none!important}section.tool{display:none!important}section.tool.print{display:block!important}body{background:#fff}.card{border:0;padding:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header>
+ <div class="wrap">
+  <a class="back" href="./">&larr; Retour au guide « Le RGPD dans les collectivités »</a>
+  <h1>La boîte à outils <span>RGPD</span></h1>
+  <p>Des outils concrets pour vérifier, documenter et piloter la conformité de votre collectivité. Tout fonctionne dans votre navigateur : aucune donnée n'est envoyée sur internet.</p>
+  <nav class="tabs" role="tablist" aria-label="Outils">
+   <button role="tab" data-t="accueil" aria-selected="true">Accueil</button>
+   <button role="tab" data-t="diag">Auto-diagnostic</button>
+   <button role="tab" data-t="registre">Registre des traitements</button>
+   <button role="tab" data-t="mentions">Mentions d'information</button>
+   <button role="tab" data-t="droits">Demandes de droits</button>
+   <button role="tab" data-t="violation">Violation de données</button>
+   <button role="tab" data-t="aipd">AIPD obligatoire ?</button>
+   <button role="tab" data-t="soustraitant">Contrat sous-traitant</button>
+  </nav>
+ </div>
+</header>
+
+<main id="main" class="wrap">
+
+<!-- ACCUEIL -->
+<section class="tool on" id="t-accueil" role="tabpanel">
+ <h2>Par où commencer ?</h2>
+ <p class="lead">Chaque outil répond à une obligation précise du RGPD. Vos saisies sont conservées uniquement dans ce navigateur, sur ce poste. Pensez à exporter régulièrement vos données (boutons « Exporter ») pour les sauvegarder sur un espace sécurisé de votre collectivité.</p>
+ <div class="home">
+  <button class="tile" data-go="diag"><strong>1. Auto-diagnostic</strong><span>Mesurez votre niveau de conformité et obtenez un plan d'action priorisé.</span></button>
+  <button class="tile" data-go="registre"><strong>2. Registre des traitements</strong><span>Tenez le registre obligatoire (article 30), avec des modèles de traitements municipaux.</span></button>
+  <button class="tile" data-go="mentions"><strong>3. Mentions d'information</strong><span>Générez le texte à placer sous un formulaire papier ou en ligne (articles 13 et 14).</span></button>
+  <button class="tile" data-go="droits"><strong>4. Demandes de droits</strong><span>Suivez chaque demande d'un administré et ne ratez plus le délai d'un mois.</span></button>
+  <button class="tile" data-go="violation"><strong>5. Violation de données</strong><span>Compte à rebours de 72 heures, aide à la décision et registre des violations.</span></button>
+  <button class="tile" data-go="aipd"><strong>6. AIPD obligatoire ?</strong><span>Vérifiez si un projet nécessite une analyse d'impact (article 35).</span></button>
+  <button class="tile" data-go="soustraitant"><strong>7. Contrat sous-traitant</strong><span>Contrôlez qu'un contrat avec un prestataire contient les clauses de l'article 28.</span></button>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Sauvegarde globale</h3>
+  <p class="small">Exportez ou restaurez en une fois toutes les données de la boîte à outils (registre, demandes, violations, diagnostic).</p>
+  <button class="btn" id="allExport">Tout exporter (JSON)</button>
+  <label class="btn ghost" style="display:inline-block">Tout importer<input type="file" accept="application/json" id="allImport" class="sr"></label>
+  <button class="btn danger" id="allClear">Tout effacer de ce navigateur</button>
+ </div>
+ <div class="alert"><strong>Important.</strong> Ces outils aident à structurer la démarche ; ils ne remplacent ni l'avis de votre délégué à la protection des données (DPO), ni celui d'un juriste. Les références renvoient au texte officiel du RGPD et aux publications de la CNIL.</div>
+
+ <div class="card" id="merci" style="border-left:5px solid var(--gold)">
+  <h3 style="margin-top:0">Cette boîte à outils vous est utile ?</h3>
+  <p style="margin:0 0 10px">Elle est mise à disposition gratuitement des collectivités. Si elle vous a fait gagner du temps, un retour est toujours apprécié : un message ou une recommandation sur LinkedIn, ou une étoile sur le dépôt GitHub, qui aide d'autres collectivités à la découvrir. Vos suggestions d'amélioration et signalements d'erreur sont également les bienvenus.</p>
+  <a class="btn" href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener noreferrer">Laisser un message sur LinkedIn</a>
+  <a class="btn gold" href="https://github.com/shamsetdean/rgpd" target="_blank" rel="noopener noreferrer">Ajouter une étoile sur GitHub</a>
+ </div>
+</section>
+
+<!-- DIAGNOSTIC -->
+<section class="tool" id="t-diag" role="tabpanel">
+ <h2>Auto-diagnostic de conformité</h2>
+ <p class="lead">Répondez honnêtement : le résultat ne quitte pas votre poste. Chaque réponse « Non » ou « En partie » génère une action dans le plan, classée par priorité.</p>
+ <div class="card" id="diagQ"></div>
+ <div class="card">
+  <div class="row"><div class="score" id="diagScore">0 %</div><div id="diagLevel"></div></div>
+  <div class="gauge" aria-hidden="true"><i id="diagGauge"></i></div>
+  <p class="small" id="diagCount"></p>
+  <h3>Plan d'action</h3>
+  <div id="diagPlan"><p class="small">Répondez aux questions pour générer le plan.</p></div>
+  <div class="noprint"><button class="btn gold" data-print="diag">Imprimer / enregistrer en PDF</button><button class="btn ghost" id="diagReset">Recommencer</button></div>
+ </div>
+</section>
+
+<!-- REGISTRE -->
+<section class="tool" id="t-registre" role="tabpanel">
+ <h2>Registre des activités de traitement</h2>
+ <p class="lead">Obligation de l'article 30 du RGPD pour toute collectivité. Une fiche par traitement (une finalité principale). Partez d'un modèle puis adaptez-le à votre réalité.</p>
+ <div class="card noprint">
+  <h3 style="margin-top:0">Responsable de traitement</h3>
+  <div class="grid g3">
+   <div><label for="rgOrg">Collectivité</label><input type="text" id="rgOrg" placeholder="Mairie de ..."></div>
+   <div><label for="rgRep">Représentant légal</label><input type="text" id="rgRep" placeholder="Le maire"></div>
+   <div><label for="rgDpo">DPO (nom et contact)</label><input type="text" id="rgDpo" placeholder="dpo@..."></div>
+  </div>
+ </div>
+ <div class="card noprint">
+  <div class="row">
+   <label for="rgModel" style="margin:0">Partir d'un modèle :</label>
+   <select id="rgModel" style="max-width:340px"></select>
+   <button class="btn" id="rgUseModel">Charger le modèle</button>
+   <button class="btn ghost" id="rgNew">Fiche vierge</button>
+  </div>
+ </div>
+ <form class="card noprint" id="rgForm" autocomplete="off">
+  <h3 style="margin-top:0" id="rgFormTitle">Nouvelle fiche</h3>
+  <input type="hidden" id="rgId">
+  <div class="grid g2">
+   <div><label for="rgNom">Nom du traitement *</label><input type="text" id="rgNom" required></div>
+   <div><label for="rgService">Service et référent</label><input type="text" id="rgService"></div>
+   <div><label for="rgFinalite">Finalité(s) *<span class="hint">Pourquoi collecte-t-on ces données ?</span></label><textarea id="rgFinalite" required></textarea></div>
+   <div><label for="rgBase">Base légale (article 6)</label>
+    <select id="rgBase"><option value="">Choisir</option><option>Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)</option><option>Obligation légale (6.1.c)</option><option>Exécution d'un contrat (6.1.b)</option><option>Consentement (6.1.a)</option><option>Sauvegarde des intérêts vitaux (6.1.d)</option><option>Intérêt légitime (6.1.f) - non mobilisable pour les missions publiques</option></select>
+    <label for="rgTexte" style="margin-top:8px">Texte de référence<span class="hint">Code, loi, délibération...</span></label><input type="text" id="rgTexte"></div>
+   <div><label for="rgPersonnes">Catégories de personnes concernées *</label><textarea id="rgPersonnes" required></textarea></div>
+   <div><label for="rgDonnees">Catégories de données *</label><textarea id="rgDonnees" required></textarea>
+    <label class="check" style="border:0"><input type="checkbox" id="rgSensibles"> Données sensibles (santé, opinions, religion...) ou relatives aux infractions</label></div>
+   <div><label for="rgDest">Destinataires<span class="hint">Services internes, partenaires, organismes publics</span></label><textarea id="rgDest"></textarea></div>
+   <div><label for="rgST">Sous-traitants<span class="hint">Éditeur du logiciel, hébergeur...</span></label><textarea id="rgST"></textarea></div>
+   <div><label for="rgTransfert">Transferts hors Union européenne</label><input type="text" id="rgTransfert" placeholder="Aucun / pays et garanties"></div>
+   <div><label for="rgDuree">Durées de conservation *<span class="hint">Base active, archivage intermédiaire, sort final (instruction de tri des Archives de France)</span></label><textarea id="rgDuree" required></textarea></div>
+   <div><label for="rgSecu">Mesures de sécurité</label><textarea id="rgSecu"></textarea></div>
+   <div><label for="rgAipd">AIPD</label><select id="rgAipd"><option>Non requise</option><option>À évaluer</option><option>Requise - à réaliser</option><option>Réalisée</option></select>
+    <label for="rgMaj" style="margin-top:8px">Date de mise à jour</label><input type="date" id="rgMaj"></div>
+  </div>
+  <div style="margin-top:12px"><button class="btn gold" type="submit">Enregistrer la fiche</button><button class="btn ghost" type="button" id="rgCancel">Annuler</button></div>
+ </form>
+ <div class="card">
+  <div class="row noprint" style="justify-content:space-between">
+   <h3 style="margin:0">Fiches du registre (<span id="rgCount">0</span>)</h3>
+   <div><button class="btn sm" id="rgCsv">Exporter CSV (tableur)</button><button class="btn sm" id="rgJson">Exporter JSON</button><label class="btn sm ghost">Importer JSON<input type="file" accept="application/json" id="rgImport" class="sr"></label><button class="btn sm gold" data-print="registre">Imprimer le registre</button></div>
+  </div>
+  <div id="rgPrintHead"></div>
+  <div class="tablewrap"><table><thead><tr><th>Traitement</th><th>Finalité</th><th>Base légale</th><th>Conservation</th><th>Complétude</th><th class="noprint">Actions</th></tr></thead><tbody id="rgList"></tbody></table></div>
+  <div id="rgDetails"></div>
+ </div>
+</section>
+
+<!-- MENTIONS -->
+<section class="tool" id="t-mentions" role="tabpanel">
+ <h2>Générateur de mentions d'information</h2>
+ <p class="lead">Toute collecte de données (formulaire papier, Google Forms, inscription en ligne, courriel...) doit s'accompagner d'une information claire des personnes (articles 13 et 14). Remplissez les champs, copiez le texte.</p>
+ <div class="grid g2">
+  <form class="card" id="mnForm" autocomplete="off">
+   <div class="grid">
+    <div><label for="mnOrg">Responsable du traitement</label><input type="text" id="mnOrg" placeholder="La commune de ..., représentée par son maire"></div>
+    <div><label for="mnAdr">Adresse postale</label><input type="text" id="mnAdr"></div>
+    <div><label for="mnFin">Finalité</label><input type="text" id="mnFin" placeholder="gérer les inscriptions aux événements culturels"></div>
+    <div><label for="mnBase">Base légale</label><select id="mnBase"><option value="e">Mission d'intérêt public</option><option value="c">Obligation légale</option><option value="b">Contrat</option><option value="a">Consentement</option></select></div>
+    <div><label for="mnOblig">Caractère de la collecte</label><select id="mnOblig"><option value="o">Champs marqués d'un astérisque obligatoires</option><option value="t">Toutes les informations sont obligatoires</option><option value="f">Toutes les informations sont facultatives</option></select></div>
+    <div><label for="mnDest">Destinataires</label><input type="text" id="mnDest" placeholder="les agents habilités du service culture"></div>
+    <div><label for="mnDuree">Durée de conservation</label><input type="text" id="mnDuree" placeholder="un an après l'événement"></div>
+    <div><label for="mnHorsUE">Transfert hors UE</label><input type="text" id="mnHorsUE" placeholder="Laisser vide si aucun"></div>
+    <div><label for="mnContact">Contact pour exercer ses droits</label><input type="text" id="mnContact" placeholder="dpo@... ou adresse postale"></div>
+    <div><label for="mnDpo">Coordonnées du DPO</label><input type="text" id="mnDpo"></div>
+    <div><label for="mnFormat">Format</label><select id="mnFormat"><option value="court">Version courte (sous un formulaire)</option><option value="long">Version complète (page dédiée)</option></select></div>
+   </div>
+  </form>
+  <div class="card">
+   <h3 style="margin-top:0">Texte généré</h3>
+   <div class="out" id="mnOut" aria-live="polite"></div>
+   <button class="btn gold" id="mnCopy">Copier le texte</button><span class="small" id="mnCopied"></span>
+   <div class="alert" id="mnWarn" hidden></div>
+  </div>
+ </div>
+</section>
+
+<!-- DROITS -->
+<section class="tool" id="t-droits" role="tabpanel">
+ <h2>Suivi des demandes d'exercice des droits</h2>
+ <p class="lead">Délai de réponse : un mois à compter de la réception, prolongeable de deux mois en cas de complexité ou de nombre de demandes, à condition d'en informer la personne dans le premier mois (article 12.3). Ne conservez ici que le strict nécessaire : un identifiant ou des initiales suffisent.</p>
+ <form class="card noprint" id="drForm" autocomplete="off">
+  <div class="grid g3">
+   <div><label for="drRef">Référence / initiales</label><input type="text" id="drRef" required placeholder="2026-001 / J.D."></div>
+   <div><label for="drType">Droit exercé</label><select id="drType"><option>Accès (art. 15)</option><option>Rectification (art. 16)</option><option>Effacement (art. 17)</option><option>Limitation (art. 18)</option><option>Portabilité (art. 20)</option><option>Opposition (art. 21)</option><option>Retrait du consentement (art. 7.3)</option></select></div>
+   <div><label for="drDate">Date de réception</label><input type="date" id="drDate" required></div>
+   <div><label for="drCanal">Canal</label><select id="drCanal"><option>Courriel</option><option>Courrier</option><option>Guichet</option><option>Formulaire en ligne</option></select></div>
+   <div><label for="drTrait">Traitement concerné</label><input type="text" id="drTrait"></div>
+   <div><label for="drNote">Note interne</label><input type="text" id="drNote"></div>
+  </div>
+  <button class="btn gold" type="submit" style="margin-top:10px">Ajouter la demande</button>
+ </form>
+ <div class="card">
+  <div class="row noprint" style="justify-content:space-between"><h3 style="margin:0">Demandes en cours et traitées</h3>
+  <div><button class="btn sm" id="drCsv">Exporter CSV</button><button class="btn sm gold" data-print="droits">Imprimer</button></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Réf.</th><th>Droit</th><th>Reçue le</th><th>Échéance</th><th>Statut</th><th class="noprint">Actions</th></tr></thead><tbody id="drList"></tbody></table></div>
+ </div>
+ <div class="card noprint">
+  <h3 style="margin-top:0">Modèles de courrier</h3>
+  <div class="row"><select id="drTpl" style="max-width:360px"><option value="ar">Accusé de réception</option><option value="id">Demande de justificatif d'identité (doute raisonnable)</option><option value="prol">Information de prolongation du délai</option><option value="rep">Réponse favorable</option><option value="refus">Refus motivé</option></select><button class="btn" id="drTplGo">Générer</button><button class="btn ghost" id="drTplCopy">Copier</button></div>
+  <div class="out" id="drTplOut" style="margin-top:10px"></div>
+ </div>
+</section>
+
+<!-- VIOLATION -->
+<section class="tool" id="t-violation" role="tabpanel">
+ <h2>Violation de données : gérer l'incident</h2>
+ <p class="lead">Perte d'une clé USB, courriel envoyé au mauvais destinataire, piratage, rançongiciel, dossier papier égaré... Toute violation doit être documentée. Si elle présente un risque, la CNIL doit être notifiée dans les 72 heures après en avoir pris connaissance (article 33).</p>
+ <div class="card">
+  <div class="grid g2">
+   <div><label for="vDate">Date et heure de prise de connaissance</label><input type="datetime-local" id="vDate"><button class="btn sm" id="vNow" type="button" style="margin-top:6px">Maintenant</button></div>
+   <div><span class="small">Temps restant pour notifier la CNIL</span><div class="timer" id="vTimer" aria-live="off">--:--:--</div><div class="small" id="vLimit"></div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">Aide à la décision</h3>
+  <div class="q"><p>1. Des données personnelles sont-elles touchées (perte de confidentialité, d'intégrité ou de disponibilité) ?</p><div class="opts" data-v="q1"><label><input type="radio" name="vq1" value="o">Oui</label><label><input type="radio" name="vq1" value="n">Non</label></div></div>
+  <div class="q"><p>2. La violation est-elle susceptible d'engendrer un risque pour les droits et libertés des personnes ?<span class="hint">Exemple sans risque : données chiffrées de façon robuste, clé non compromise.</span></p><div class="opts" data-v="q2"><label><input type="radio" name="vq2" value="o">Oui ou incertain</label><label><input type="radio" name="vq2" value="n">Non, risque improbable</label></div></div>
+  <div class="q"><p>3. Ce risque est-il élevé ?<span class="hint">Données sensibles, financières, d'identité, mineurs, volume important, risque d'usurpation, de discrimination, d'atteinte à la réputation...</span></p><div class="opts" data-v="q3"><label><input type="radio" name="vq3" value="o">Oui</label><label><input type="radio" name="vq3" value="n">Non</label></div></div>
+  <div class="q"><p>4. Une exception à l'information des personnes s'applique-t-elle (article 34.3) ?<span class="hint">Données rendues incompréhensibles (chiffrement), mesures ultérieures supprimant le risque élevé, ou information individuelle disproportionnée (une communication publique est alors requise).</span></p><div class="opts" data-v="q4"><label><input type="radio" name="vq4" value="o">Oui</label><label><input type="radio" name="vq4" value="n">Non</label></div></div>
+  <div id="vResult" aria-live="polite"></div>
+ </div>
+ <form class="card noprint" id="vForm" autocomplete="off">
+  <h3 style="margin-top:0">Inscrire au registre des violations (article 33.5)</h3>
+  <div class="grid g2">
+   <div><label for="vTitre">Intitulé</label><input type="text" id="vTitre" required></div>
+   <div><label for="vNature">Nature</label><select id="vNature"><option>Confidentialité (divulgation, accès non autorisé)</option><option>Intégrité (modification non autorisée)</option><option>Disponibilité (perte, destruction, chiffrement par rançongiciel)</option></select></div>
+   <div><label for="vFaits">Faits et circonstances</label><textarea id="vFaits"></textarea></div>
+   <div><label for="vDonnees">Données et personnes concernées (catégories, nombre approximatif)</label><textarea id="vDonnees"></textarea></div>
+   <div><label for="vEffets">Conséquences probables</label><textarea id="vEffets"></textarea></div>
+   <div><label for="vMesures">Mesures prises ou envisagées</label><textarea id="vMesures"></textarea></div>
+   <div><label for="vCnil">Notification CNIL</label><select id="vCnil"><option>Non requise (risque improbable) - justifier</option><option>À faire</option><option>Effectuée</option></select></div>
+   <div><label for="vPers">Information des personnes</label><select id="vPers"><option>Non requise</option><option>À faire</option><option>Effectuée</option><option>Communication publique</option></select></div>
+  </div>
+  <button class="btn gold" type="submit" style="margin-top:10px">Ajouter au registre</button>
+  <p class="small">La notification se fait en ligne sur le site de la CNIL (téléservice de notification de violations). Si toutes les informations ne sont pas disponibles, une notification initiale peut être complétée ensuite.</p>
+ </form>
+ <div class="card">
+  <div class="row noprint" style="justify-content:space-between"><h3 style="margin:0">Registre des violations</h3><div><button class="btn sm" id="vCsv">Exporter CSV</button><button class="btn sm gold" data-print="violation">Imprimer</button></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Intitulé</th><th>Nature</th><th>CNIL</th><th>Personnes</th><th class="noprint">Actions</th></tr></thead><tbody id="vList"></tbody></table></div>
+ </div>
+</section>
+
+<!-- AIPD -->
+<section class="tool" id="t-aipd" role="tabpanel">
+ <h2>Une analyse d'impact (AIPD) est-elle obligatoire ?</h2>
+ <p class="lead">L'article 35 impose une AIPD lorsqu'un traitement est susceptible d'engendrer un risque élevé. Les lignes directrices européennes retiennent neuf critères : si le traitement en remplit au moins deux, l'AIPD est en principe requise. La CNIL publie aussi une liste de traitements pour lesquels elle est toujours obligatoire.</p>
+ <div class="card"><label for="aiNom">Projet ou traitement analysé</label><input type="text" id="aiNom" placeholder="Ex. : vidéoprotection du parc municipal"></div>
+ <div class="card" id="aiCrit"></div>
+ <div class="card"><h3 style="margin-top:0">Le projet figure-t-il dans la liste CNIL des AIPD obligatoires ?</h3><div id="aiList"></div></div>
+ <div class="card"><div id="aiResult" aria-live="polite"></div><button class="btn gold noprint" data-print="aipd">Imprimer l'analyse</button></div>
+</section>
+
+<!-- SOUS-TRAITANT -->
+<section class="tool" id="t-soustraitant" role="tabpanel">
+ <h2>Contrôle d'un contrat de sous-traitance</h2>
+ <p class="lead">Dès qu'un prestataire traite des données pour le compte de la collectivité (éditeur de logiciel en ligne, hébergeur, imprimeur, plateforme d'inscription...), le contrat doit comporter les clauses de l'article 28.3. Cochez ce que vous trouvez dans le contrat ou ses annexes.</p>
+ <div class="card"><div class="grid g2"><div><label for="stNom">Prestataire</label><input type="text" id="stNom"></div><div><label for="stObjet">Prestation</label><input type="text" id="stObjet"></div></div></div>
+ <div class="card" id="stList"></div>
+ <div class="card"><div class="row"><div class="score" id="stScore">0/0</div><div id="stLevel"></div></div><div class="gauge"><i id="stGauge"></i></div><div id="stMissing"></div><button class="btn gold noprint" data-print="soustraitant">Imprimer le contrôle</button></div>
+</section>
+
+</main>
+
+<footer>
+ <div class="wrap">
+  <p>Un retour sur ces outils ? <a href="https://www.linkedin.com/in/shamsguettaf/" target="_blank" rel="noopener noreferrer">LinkedIn</a> - <a href="https://github.com/shamsetdean/rgpd" target="_blank" rel="noopener noreferrer">GitHub</a>. Merci pour votre soutien.</p>
+  <p>Boîte à outils RGPD - Éditeur : Shams GUETTAF, à titre non professionnel. Hébergement : GitHub Pages (GitHub, Inc., États-Unis). Fonctionne entièrement dans le navigateur : aucun cookie, aucun traceur, aucune donnée transmise. Les données saisies sont stockées localement sur ce poste (stockage du navigateur) et peuvent être effacées à tout moment depuis l'accueil.</p>
+  <div id="audience" style="border-top:1px solid #2d3d66;border-bottom:1px solid #2d3d66;padding:10px 0;margin:10px 0">
+   <p style="margin:0 0 6px"><strong style="color:#fff">Mesure d'audience anonyme.</strong> <span id="audStatus"></span></p>
+   <p style="margin:0 0 6px">Pour savoir quels outils sont utiles et les améliorer, nous comptons de façon anonyme les ouvertures d'outils et certaines actions (par exemple « registre exporté »). Ce comptage n'utilise aucun cookie, ne transmet jamais le contenu de vos saisies et ne permet pas de vous identifier. Les statistiques sont uniquement agrégées, ne sont ni recoupées avec d'autres données ni transmises à des tiers, et sont conservées au maximum 25 mois. Le comptage est désactivé si votre navigateur signale un refus de suivi (Do Not Track ou Global Privacy Control).</p>
+   <label style="display:inline-flex;gap:8px;align-items:center;font-weight:400;color:#fff"><input type="checkbox" id="audOptout"> Je ne souhaite pas être comptabilisé(e) sur ce navigateur</label>
+  </div>
+  <p>Références : <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679" rel="noopener noreferrer">texte officiel du RGPD</a> - <a href="https://www.cnil.fr/fr/collectivites-territoriales" rel="noopener noreferrer">CNIL, espace collectivités</a> - <a href="./">guide animé</a>.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+/* ---------- utilitaires ---------- */
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var mem={};
+function load(k,d){try{var v=localStorage.getItem("rgpdbox_"+k);return v?JSON.parse(v):d}catch(e){return k in mem?mem[k]:d}}
+function save(k,v){mem[k]=v;try{localStorage.setItem("rgpdbox_"+k,JSON.stringify(v))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function pad(n){return (n<10?"0":"")+n}
+function frDate(iso){if(!iso)return "";var p=iso.slice(0,10).split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function download(name,content,type){var b=new Blob([content],{type:type});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function csv(rows){return "\ufeff"+rows.map(function(r){return r.map(function(c){c=String(c==null?"":c);if(/^[=+\-@\t\r]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(";")}).join("\r\n")}
+function readJson(input,cb){var f=input.files&&input.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{cb(JSON.parse(r.result))}catch(e){alertMsg("Fichier JSON illisible.")}input.value=""};r.readAsText(f)}
+function alertMsg(m){var d=document.createElement("div");d.className="alert";d.setAttribute("role","status");d.textContent=m;d.style.cssText="position:fixed;bottom:16px;right:16px;z-index:50;max-width:340px;box-shadow:0 4px 18px rgba(0,0,0,.2)";document.body.appendChild(d);setTimeout(function(){d.remove()},3500)}
+function copyText(t,el){function ok(){if(el){el.textContent=" Copié.";setTimeout(function(){el.textContent=""},2000)}else alertMsg("Texte copié.")}
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fallback)}else fallback();
+ function fallback(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}ta.remove()}}
+function ask(m,fn){var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;background:rgba(20,33,61,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px";o.innerHTML='<div role="alertdialog" aria-modal="true" style="background:#fff;border-radius:12px;padding:20px;max-width:460px;border-top:5px solid var(--gold)"><p style="margin-top:0"></p><button class="btn gold" data-y>Confirmer</button><button class="btn ghost" data-n>Annuler</button></div>';o.querySelector("p").textContent=m;document.body.appendChild(o);var y=o.querySelector("[data-y]");y.focus();function close(){o.remove();document.removeEventListener("keydown",k)}function k(e){if(e.key==="Escape")close()}document.addEventListener("keydown",k);y.onclick=function(){close();fn()};o.querySelector("[data-n]").onclick=close}
+/* ajoute n mois calendaires (borne fin de mois) */
+function addMonths(iso,n){var p=iso.split("-").map(Number);var y=p[0],m=p[1]-1+n,d=p[2];y+=Math.floor(m/12);m=((m%12)+12)%12;var last=new Date(y,m+1,0).getDate();return y+"-"+pad(m+1)+"-"+pad(Math.min(d,last))}
+function daysBetween(a,b){return Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5)}
+
+/* ---------- mesure d'audience anonyme (Matomo, API de suivi, sans cookie) ----------
+   Configuration : url = adresse du serveur Matomo (avec / final), siteId = identifiant du site.
+   Laisser vide pour désactiver. Ne jamais envoyer de contenu saisi par l'utilisateur. */
+var MATOMO={url:"",siteId:""};
+var LABELS={accueil:"Accueil",diag:"Auto-diagnostic",registre:"Registre des traitements",mentions:"Mentions d'information",droits:"Demandes de droits",violation:"Violation de données",aipd:"AIPD obligatoire",soustraitant:"Contrat sous-traitant"};
+var curTab="accueil";
+function refusSignal(){return navigator.doNotTrack==="1"||window.doNotTrack==="1"||navigator.globalPrivacyControl===true}
+function optedOut(){try{return localStorage.getItem("rgpdbox_optout")==="1"}catch(e){return false}}
+function audActive(){return !!(MATOMO.url&&MATOMO.siteId)&&!refusSignal()&&!optedOut()}
+function track(cat,act){if(!audActive()||!window.fetch)return;
+ var p=new URLSearchParams({idsite:MATOMO.siteId,rec:"1",apiv:"1",cookie:"0",send_image:"0",rand:String(Math.floor(Math.random()*1e9)),url:location.origin+location.pathname+"#"+curTab});
+ if(act){p.set("e_c",cat);p.set("e_a",act);p.set("action_name","Boîte à outils RGPD / "+(LABELS[curTab]||curTab))}else p.set("action_name","Boîte à outils RGPD / "+cat);
+ try{fetch(MATOMO.url+"matomo.php?"+p.toString(),{method:"POST",mode:"no-cors",credentials:"omit",cache:"no-store",keepalive:true,referrerPolicy:"no-referrer"}).catch(function(){})}catch(e){}}
+function audUi(){var s=$("#audStatus"),c=$("#audOptout");c.checked=optedOut();
+ s.textContent=!(MATOMO.url&&MATOMO.siteId)?"(Non activée pour le moment.)":refusSignal()?"(Désactivée : votre navigateur signale un refus de suivi.)":optedOut()?"(Désactivée sur ce navigateur à votre demande.)":"(Active.)"}
+$("#audOptout").addEventListener("change",function(){try{if(this.checked)localStorage.setItem("rgpdbox_optout","1");else localStorage.removeItem("rgpdbox_optout")}catch(e){}audUi()});
+audUi();
+
+/* ---------- onglets ---------- */
+function show(t){curTab=t;track(LABELS[t]||t);$$("nav.tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===t?"true":"false")});$$("section.tool").forEach(function(s){s.classList.toggle("on",s.id==="t-"+t)});if(history.replaceState)history.replaceState(null,"","#"+t);window.scrollTo(0,0)}
+$$("nav.tabs button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.t)})});
+$$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go)})});
+var h=location.hash.slice(1);if(h&&$("#t-"+h))show(h);else track(LABELS.accueil);
+$$("[data-print]").forEach(function(b){b.addEventListener("click",function(){var s=$("#t-"+b.dataset.print);s.classList.add("print");track("Impression",LABELS[b.dataset.print]);window.print();setTimeout(function(){s.classList.remove("print")},500)})});
+
+/* ================= 1. DIAGNOSTIC ================= */
+var DIAG=[
+ ["Gouvernance","Un délégué à la protection des données (DPO) est-il désigné et déclaré à la CNIL ?",3,"Désigner un DPO (interne, mutualisé ou externe, par exemple via le centre de gestion) et le déclarer en ligne à la CNIL. Obligatoire pour toute collectivité (article 37)."],
+ ["Gouvernance","Le DPO dispose-t-il du temps, des moyens et d'un accès direct à l'autorité territoriale ?",2,"Formaliser une lettre de mission, un temps dédié et un rattachement direct au maire ou au DGS (article 38)."],
+ ["Gouvernance","Les élus et la direction ont-ils été sensibilisés au RGPD ?",1,"Organiser une séance de sensibilisation des élus et de l'équipe de direction."],
+ ["Documentation","Un registre des activités de traitement existe-t-il ?",3,"Créer le registre (outil « Registre des traitements ») en commençant par les traitements les plus courants : état civil, élections, RH, scolaire, action sociale."],
+ ["Documentation","Le registre a-t-il été mis à jour depuis moins d'un an ?",2,"Planifier une revue annuelle du registre avec chaque service."],
+ ["Documentation","Les durées de conservation sont-elles définies pour chaque traitement ?",2,"Fixer les durées à partir des textes et de l'instruction de tri des Archives de France, et organiser les purges et les versements aux archives."],
+ ["Documentation","Les analyses d'impact (AIPD) nécessaires ont-elles été réalisées (vidéoprotection, données sociales...) ?",2,"Identifier les traitements à risque élevé (outil « AIPD obligatoire ? ») et conduire les AIPD, par exemple avec le logiciel PIA de la CNIL."],
+ ["Information","Les formulaires (papier et en ligne) comportent-ils une mention d'information RGPD ?",3,"Ajouter une mention à chaque formulaire (outil « Mentions d'information »)."],
+ ["Information","Le site internet dispose-t-il d'une page « Données personnelles » et d'une gestion des cookies conforme ?",2,"Publier une politique de confidentialité et ne déposer les traceurs non essentiels qu'après consentement (refuser doit être aussi simple qu'accepter)."],
+ ["Droits","Une procédure de traitement des demandes d'exercice des droits existe-t-elle ?",2,"Définir un circuit (réception, vérification, réponse sous un mois) et un point de contact unique (outil « Demandes de droits »)."],
+ ["Sous-traitance","Les contrats avec les prestataires traitant des données contiennent-ils les clauses de l'article 28 ?",2,"Recenser les prestataires et ajouter un avenant RGPD aux contrats incomplets (outil « Contrat sous-traitant »)."],
+ ["Sous-traitance","Savez-vous où sont hébergées les données de vos logiciels et services en ligne ?",1,"Demander à chaque éditeur le lieu d'hébergement et l'existence éventuelle de transferts hors Union européenne."],
+ ["Sécurité","Chaque agent dispose-t-il d'un compte nominatif avec un mot de passe robuste (aucun compte partagé) ?",3,"Supprimer les comptes génériques partagés, imposer des mots de passe robustes et activer la double authentification sur la messagerie et les accès distants."],
+ ["Sécurité","Les droits d'accès aux dossiers et logiciels sont-ils limités au besoin de chaque agent et revus au départ d'un agent ?",2,"Mettre en place une procédure d'arrivée et de départ, et une revue périodique des habilitations."],
+ ["Sécurité","Des sauvegardes régulières, dont une copie déconnectée, sont-elles réalisées et testées ?",3,"Appliquer la règle 3-2-1 (trois copies, deux supports, une copie hors ligne) et tester une restauration au moins une fois par an."],
+ ["Sécurité","Les postes et serveurs sont-ils à jour et protégés par un antivirus ?",2,"Automatiser les mises à jour (par exemple via stratégies de groupe) et superviser l'antivirus."],
+ ["Sécurité","Les ordinateurs portables et clés USB contenant des données sont-ils chiffrés ?",2,"Activer le chiffrement des disques (BitLocker, FileVault) et proscrire les clés USB non chiffrées."],
+ ["Sécurité","Les documents papier contenant des données sont-ils rangés sous clé et détruits de façon sécurisée ?",1,"Mettre des armoires fermant à clé et un broyeur ou un prestataire de destruction certifiée."],
+ ["Incidents","Une procédure de gestion des violations de données (72 heures) est-elle connue des agents ?",2,"Diffuser une fiche réflexe : qui prévenir, quoi noter, notification CNIL sous 72 heures (outil « Violation de données »)."],
+ ["Incidents","Un registre des violations est-il tenu ?",2,"Ouvrir le registre des violations, même vide, et y consigner tout incident (article 33.5)."],
+ ["Sensibilisation","Les agents ont-ils reçu une sensibilisation au RGPD et à la cybersécurité ces deux dernières années ?",2,"Organiser une sensibilisation (hameçonnage, mots de passe, envoi de données) ; le MOOC de la CNIL et le dispositif cybermalveillance.gouv.fr proposent des ressources gratuites."],
+ ["Sensibilisation","Une charte informatique encadre-t-elle l'usage des outils numériques par les agents ?",1,"Adopter une charte informatique en associant le comité social territorial, et la diffuser à chaque agent."]
+];
+var diagA=load("diag",{}),diagDone=Object.keys(diagA).length===DIAG.length;
+function renderDiag(){var html="",cat="";DIAG.forEach(function(q,i){if(q[0]!==cat){cat=q[0];html+='<h3>'+esc(cat)+'</h3>'}
+ html+='<div class="q"><p>'+esc(q[1])+'</p><div class="opts" role="radiogroup" aria-label="'+esc(q[1])+'">';
+ [["o","Oui"],["p","En partie"],["n","Non"],["x","Ne sait pas"]].forEach(function(o){html+='<label><input type="radio" name="dq'+i+'" value="'+o[0]+'"'+(diagA[i]===o[0]?" checked":"")+'>'+o[1]+'</label>'});
+ html+='</div></div>'});$("#diagQ").innerHTML=html;
+ $$("#diagQ input").forEach(function(r){r.addEventListener("change",function(){diagA[r.name.slice(2)]=r.value;save("diag",diagA);calcDiag()})});calcDiag()}
+function calcDiag(){var tot=0,got=0,n=0,plan=[];DIAG.forEach(function(q,i){var a=diagA[i];tot+=q[2];if(!a)return;n++;
+ if(a==="o")got+=q[2];else if(a==="p"){got+=q[2]/2;plan.push([q,"p"])}else plan.push([q,a])});
+ var pc=n?Math.round(got/tot*100):0;$("#diagScore").textContent=pc+" %";$("#diagGauge").style.width=pc+"%";
+ $("#diagCount").textContent=n+" question(s) sur "+DIAG.length+" renseignée(s). Le score porte sur l'ensemble des questions.";
+ var lv=pc>=80?['p-ok',"Bon niveau"]:pc>=50?['p-warn',"En progression"]:['p-ko',"Chantier prioritaire"];$("#diagLevel").innerHTML=n?'<span class="pill '+lv[0]+'">'+lv[1]+'</span>':"";
+ plan.sort(function(a,b){return b[0][2]-a[0][2]});
+ if(n===DIAG.length&&!diagDone){diagDone=true;track("Auto-diagnostic","Diagnostic complété")}
+ if(!plan.length){$("#diagPlan").innerHTML='<p class="small">'+(n?"Aucune action identifiée sur les réponses données.":"Répondez aux questions pour générer le plan.")+'</p>';return}
+ var lab={3:["p-ko","Priorité 1"],2:["p-warn","Priorité 2"],1:["p-info","Priorité 3"]};
+ $("#diagPlan").innerHTML='<table><thead><tr><th>Priorité</th><th>Thème</th><th>Action</th></tr></thead><tbody>'+plan.map(function(p){var q=p[0];return '<tr><td><span class="pill '+lab[q[2]][0]+'">'+lab[q[2]][1]+'</span></td><td>'+esc(q[0])+(p[1]==="x"?'<br><span class="small">à vérifier</span>':"")+'</td><td>'+esc(q[3])+'</td></tr>'}).join("")+'</tbody></table>'}
+$("#diagReset").addEventListener("click",function(){ask("Effacer toutes les réponses du diagnostic ?",function(){diagA={};save("diag",diagA);renderDiag()})});
+renderDiag();
+
+/* ================= 2. REGISTRE ================= */
+var VERIF="à vérifier et adapter localement";
+var MODELS=[
+ {nom:"État civil",service:"Service état civil",finalite:"Établissement, conservation et mise à jour des actes de l'état civil ; délivrance des copies et extraits.",base:"Obligation légale (6.1.c)",texte:"Code civil ; décret n° 2017-890 relatif à l'état civil",personnes:"Personnes nées, mariées, pacsées ou décédées sur la commune ; parents ; témoins ; demandeurs d'actes",donnees:"État civil, filiation, adresse, profession, nationalité, mentions marginales",dest:"Agents habilités ; procureur de la République ; INSEE ; notaires et administrations habilitées",st:"Éditeur du logiciel d'état civil",duree:"Registres conservés définitivement (archives communales) ; demandes de copies : "+VERIF,secu:"Accès nominatif au logiciel, habilitations, registres papier sous clé, sauvegardes"},
+ {nom:"Listes électorales",service:"Service élections",finalite:"Gestion des inscriptions et radiations sur les listes électorales via le répertoire électoral unique ; organisation des scrutins.",base:"Obligation légale (6.1.c)",texte:"Code électoral",personnes:"Électeurs inscrits ; demandeurs d'inscription",donnees:"Identité, date et lieu de naissance, adresse, nationalité (pour les citoyens européens), bureau de vote",dest:"Agents habilités ; INSEE (REU) ; commission de contrôle ; candidats et électeurs dans les conditions du code électoral",st:"Éditeur du logiciel élections",duree:"Selon le code électoral et l'instruction de tri : "+VERIF,secu:"Habilitations, journalisation, contrôle des communications de listes"},
+ {nom:"Gestion du personnel et paie",service:"Ressources humaines",finalite:"Gestion administrative des agents : carrière, paie, absences, formation, temps de travail.",base:"Obligation légale (6.1.c)",texte:"Code général de la fonction publique",personnes:"Agents titulaires et contractuels, stagiaires, candidats",donnees:"Identité, coordonnées, NIR, situation familiale, coordonnées bancaires, carrière, rémunération, absences",dest:"Service RH, comptable public, centre de gestion, organismes sociaux et de retraite",st:"Éditeur du logiciel RH et paie ; éditeur du logiciel de gestion des temps",duree:"Dossiers individuels et bulletins de paie selon l'instruction de tri : "+VERIF,secu:"Accès restreint au service RH, armoires fermées, sauvegardes chiffrées"},
+ {nom:"Restauration et accueil périscolaires",service:"Service scolaire / enfance",finalite:"Inscription, facturation et gestion des enfants accueillis à la cantine, au périscolaire et à l'accueil de loisirs.",base:"Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)",texte:"Délibération créant le service ; code de l'action sociale et des familles",personnes:"Enfants inscrits, responsables légaux, personnes autorisées à récupérer l'enfant",donnees:"Identité, coordonnées, quotient familial, informations de facturation, allergies et PAI (santé), autorisations",dest:"Agents habilités, animateurs pour les informations utiles à l'accueil, comptable public",st:"Éditeur du portail famille",duree:"Durée de la scolarité plus délai de prescription des créances : "+VERIF,secu:"Habilitations par profil, données de santé accessibles aux seuls encadrants concernés"},
+ {nom:"Inscriptions aux événements",service:"Service culture / communication",finalite:"Gestion des réservations et inscriptions aux événements organisés par la commune.",base:"Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)",texte:"Délibération ou décision fixant l'événement",personnes:"Participants et accompagnateurs",donnees:"Nom, prénom, coordonnées, nombre de places, éventuellement âge des enfants",dest:"Agents du service organisateur",st:"Fournisseur du formulaire en ligne et de l'outil de suivi",transfert:"À vérifier selon l'outil utilisé (Google, Trello...)",duree:"Jusqu'à la fin de l'événement puis suppression dans un délai court : "+VERIF,secu:"Accès limité aux organisateurs, compte nominatif avec double authentification"},
+ {nom:"Lettre d'information",service:"Communication",finalite:"Envoi de la lettre d'information municipale aux abonnés.",base:"Consentement (6.1.a)",texte:"",personnes:"Abonnés",donnees:"Adresse électronique, éventuellement nom et centres d'intérêt",dest:"Service communication",st:"Plateforme d'envoi de courriels",duree:"Jusqu'au désabonnement ; suppression des contacts inactifs après une durée à définir",secu:"Lien de désinscription dans chaque envoi, double inscription (opt-in) recommandée"},
+ {nom:"Vidéoprotection",service:"Police municipale",finalite:"Protection des bâtiments publics et prévention des atteintes à la sécurité des personnes et des biens.",base:"Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)",texte:"Code de la sécurité intérieure (articles L251-1 et suivants) ; arrêté préfectoral d'autorisation. Selon la finalité, le dispositif relève du RGPD ou de la directive Police-Justice (loi Informatique et Libertés) : à confirmer avec le DPO",personnes:"Personnes filmées sur la voie publique et dans les lieux ouverts au public",donnees:"Images",dest:"Agents habilités et désignés ; forces de l'ordre et autorité judiciaire sur réquisition",st:"Mainteneur du système",duree:"Durée fixée par l'arrêté préfectoral, sans pouvoir excéder un mois (article L252-3 du code de la sécurité intérieure), hors procédure judiciaire",secu:"Accès restreint aux personnes habilitées, registre des opérations de consultation, extraction et effacement (article R253-5 du code de la sécurité intérieure), panneaux d'information du public",aipd:"Requise - à réaliser",sens:false},
+ {nom:"Action sociale (CCAS)",service:"CCAS",finalite:"Instruction et suivi des demandes d'aides sociales facultatives et légales.",base:"Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)",texte:"Code de l'action sociale et des familles",personnes:"Demandeurs et membres de leur foyer",donnees:"Identité, situation familiale et professionnelle, ressources, logement, éventuellement santé",dest:"Agents habilités, commission d'attribution, partenaires sociaux selon le cas",st:"Éditeur du logiciel d'action sociale",duree:VERIF,secu:"Accès très restreint, secret professionnel, locaux fermés",aipd:"À évaluer",sens:true},
+ {nom:"Urbanisme",service:"Service urbanisme",finalite:"Instruction des autorisations d'urbanisme et des déclarations d'intention d'aliéner.",base:"Obligation légale (6.1.c)",texte:"Code de l'urbanisme",personnes:"Pétitionnaires, propriétaires, architectes",donnees:"Identité, coordonnées, références cadastrales, plans",dest:"Service instructeur, services consultés, préfecture",st:"Éditeur du logiciel d'instruction ; guichet numérique",duree:"Selon l'instruction de tri : "+VERIF,secu:"Habilitations, sauvegardes"},
+ {nom:"Gestion des temps (badgeuses)",service:"Ressources humaines",finalite:"Contrôle et décompte du temps de travail des agents.",base:"Obligation légale (6.1.c)",texte:"Règlement du temps de travail adopté par délibération",personnes:"Agents",donnees:"Identité, horaires de badgeage, absences",dest:"Service RH, encadrants pour leurs équipes",st:"Éditeur du logiciel de gestion des temps",duree:"Données de badgeage : "+VERIF+"",secu:"Badge sans biométrie, accès par profil"},
+ {nom:"Courriers et relations avec les administrés",service:"Accueil / secrétariat",finalite:"Enregistrement et suivi des courriers et demandes des administrés.",base:"Mission d'intérêt public ou exercice de l'autorité publique (6.1.e)",texte:"",personnes:"Administrés, associations, entreprises",donnees:"Identité, coordonnées, objet de la demande",dest:"Services concernés, élus en charge du dossier",st:"Éditeur du logiciel de gestion du courrier",duree:VERIF,secu:"Habilitations par service"}
+];
+var REG=load("registre",[]),ORG=load("org",{});
+var sel=$("#rgModel");sel.innerHTML=MODELS.map(function(m,i){return '<option value="'+i+'">'+esc(m.nom)+'</option>'}).join("");
+["rgOrg","rgRep","rgDpo"].forEach(function(id){var el=$("#"+id);el.value=ORG[id]||"";el.addEventListener("input",function(){ORG[id]=el.value;save("org",ORG)})});
+var F={nom:"rgNom",service:"rgService",finalite:"rgFinalite",base:"rgBase",texte:"rgTexte",personnes:"rgPersonnes",donnees:"rgDonnees",dest:"rgDest",st:"rgST",transfert:"rgTransfert",duree:"rgDuree",secu:"rgSecu",aipd:"rgAipd",maj:"rgMaj"};
+function fillForm(o,title){$("#rgId").value=o.id||"";Object.keys(F).forEach(function(k){$("#"+F[k]).value=o[k]||(k==="aipd"?"Non requise":k==="maj"?today():"")});$("#rgSensibles").checked=!!o.sens;$("#rgFormTitle").textContent=title;$("#rgForm").scrollIntoView({behavior:"smooth"});$("#rgNom").focus()}
+$("#rgUseModel").addEventListener("click",function(){track("Registre","Modèle chargé");var m=JSON.parse(JSON.stringify(MODELS[sel.value]));if(!m.transfert)m.transfert="Aucun";fillForm(m,"Nouvelle fiche à partir du modèle « "+m.nom+" »")});
+$("#rgNew").addEventListener("click",function(){fillForm({},"Nouvelle fiche")});
+$("#rgCancel").addEventListener("click",function(){fillForm({},"Nouvelle fiche")});
+$("#rgForm").addEventListener("submit",function(e){e.preventDefault();var o={id:$("#rgId").value||uid()};Object.keys(F).forEach(function(k){o[k]=$("#"+F[k]).value.trim()});o.sens=$("#rgSensibles").checked;
+ var i=REG.findIndex(function(r){return r.id===o.id});if(i>=0)REG[i]=o;else REG.push(o);save("registre",REG);track("Registre",i>=0?"Fiche modifiée":"Fiche créée");renderReg();fillForm({},"Nouvelle fiche");alertMsg("Fiche enregistrée.")});
+function completude(r){var need=["nom","finalite","base","personnes","donnees","dest","duree","secu"];var ok=need.filter(function(k){return r[k]&&r[k].trim()}).length;var miss=[];if(/à vérifier/i.test(r.duree||""))miss.push("durée à confirmer");if(r.sens&&r.aipd==="Non requise")miss.push("AIPD à évaluer (données sensibles)");if(r.base&&/Intérêt légitime/.test(r.base))miss.push("base légale à revoir");if(/Consentement/.test(r.base||"")&&!/retir|désabonn|désinscri/i.test(r.secu+r.finalite+r.duree))miss.push("modalité de retrait du consentement");return {pc:Math.round(ok/need.length*100),miss:miss}}
+function renderReg(){$("#rgCount").textContent=REG.length;
+ $("#rgPrintHead").innerHTML='<p class="small">Responsable : '+esc(ORG.rgOrg||"-")+' - Représentant : '+esc(ORG.rgRep||"-")+' - DPO : '+esc(ORG.rgDpo||"-")+' - Édité le '+frDate(today())+'</p>';
+ if(!REG.length){$("#rgList").innerHTML='<tr><td colspan="6" class="small">Aucune fiche. Chargez un modèle pour commencer.</td></tr>';$("#rgDetails").innerHTML="";return}
+ $("#rgList").innerHTML=REG.map(function(r){var c=completude(r);var cls=c.pc===100&&!c.miss.length?"p-ok":c.pc>=60?"p-warn":"p-ko";
+  return '<tr><td><strong>'+esc(r.nom)+'</strong><br><span class="small">'+esc(r.service)+'</span></td><td>'+esc(r.finalite)+'</td><td>'+esc(r.base)+'</td><td>'+esc(r.duree)+'</td><td><span class="pill '+cls+'">'+c.pc+' %</span>'+(c.miss.length?'<br><span class="small">'+esc(c.miss.join(" ; "))+'</span>':"")+'</td><td class="noprint"><button class="btn sm" data-ed="'+r.id+'">Modifier</button><button class="btn sm ghost" data-dup="'+r.id+'">Dupliquer</button><button class="btn sm danger" data-del="'+r.id+'">Supprimer</button></td></tr>'}).join("");
+ $("#rgDetails").innerHTML='<div class="print-only">'+REG.map(function(r){return '<h3>'+esc(r.nom)+'</h3><table>'+[["Service",r.service],["Finalité",r.finalite],["Base légale",r.base+(r.texte?" - "+r.texte:"")],["Personnes",r.personnes],["Données",r.donnees+(r.sens?" (comprend des données sensibles)":"")],["Destinataires",r.dest],["Sous-traitants",r.st],["Transferts hors UE",r.transfert],["Conservation",r.duree],["Sécurité",r.secu],["AIPD",r.aipd],["Mise à jour",frDate(r.maj)]].map(function(x){return '<tr><th style="width:24%">'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>'}).join("")+'</table>'}).join("")+'</div>';
+ $$("[data-ed]").forEach(function(b){b.onclick=function(){fillForm(REG.find(function(r){return r.id===b.dataset.ed}),"Modifier la fiche")}});
+ $$("[data-dup]").forEach(function(b){b.onclick=function(){var o=JSON.parse(JSON.stringify(REG.find(function(r){return r.id===b.dataset.dup})));o.id="";o.nom+=" (copie)";fillForm(o,"Nouvelle fiche (copie)")}});
+ $$("[data-del]").forEach(function(b){b.onclick=function(){ask("Supprimer cette fiche ?",function(){REG=REG.filter(function(r){return r.id!==b.dataset.del});save("registre",REG);renderReg()})}})}
+var style=document.createElement("style");style.textContent=".print-only{display:none}@media print{.print-only{display:block}}";document.head.appendChild(style);
+$("#rgCsv").addEventListener("click",function(){track("Registre","Export CSV");var head=["Traitement","Service","Finalité","Base légale","Texte","Personnes","Données","Données sensibles","Destinataires","Sous-traitants","Transferts hors UE","Conservation","Sécurité","AIPD","Mise à jour"];download("registre-traitements.csv",csv([head].concat(REG.map(function(r){return [r.nom,r.service,r.finalite,r.base,r.texte,r.personnes,r.donnees,r.sens?"Oui":"Non",r.dest,r.st,r.transfert,r.duree,r.secu,r.aipd,frDate(r.maj)]}))),"text/csv;charset=utf-8")});
+$("#rgJson").addEventListener("click",function(){track("Registre","Export JSON");download("registre-traitements.json",JSON.stringify({org:ORG,registre:REG},null,2),"application/json")});
+$("#rgImport").addEventListener("change",function(){readJson(this,function(d){var list=Array.isArray(d)?d:d.registre;if(!Array.isArray(list))return alertMsg("Format non reconnu.");if(d.org){ORG=d.org;save("org",ORG);["rgOrg","rgRep","rgDpo"].forEach(function(id){$("#"+id).value=ORG[id]||""})}list.forEach(function(o){if(o&&typeof o==="object"){o.id=o.id||uid();var i=REG.findIndex(function(r){return r.id===o.id});if(i>=0)REG[i]=o;else REG.push(o)}});save("registre",REG);renderReg();alertMsg(list.length+" fiche(s) importée(s).")})});
+renderReg();$("#rgMaj").value=today();
+
+/* ================= 3. MENTIONS ================= */
+var BASES={e:"l'exécution d'une mission d'intérêt public ou relevant de l'exercice de l'autorité publique dont est investie la commune (article 6.1.e du RGPD)",c:"le respect d'une obligation légale (article 6.1.c du RGPD)",b:"l'exécution d'un contrat ou de mesures précontractuelles (article 6.1.b du RGPD)",a:"votre consentement (article 6.1.a du RGPD), que vous pouvez retirer à tout moment"};
+function v(id,d){var x=$("#"+id).value.trim();return x||d}
+function genMentions(){var org=v("mnOrg","[responsable du traitement]"),fin=v("mnFin","[finalité]"),dest=v("mnDest","[destinataires]"),dur=v("mnDuree","[durée de conservation]"),ct=v("mnContact","[contact]"),dpo=$("#mnDpo").value.trim(),adr=$("#mnAdr").value.trim(),hue=$("#mnHorsUE").value.trim(),b=$("#mnBase").value,ob=$("#mnOblig").value;
+ var obl={o:"Les informations marquées d'un astérisque sont obligatoires ; à défaut, votre demande ne pourra pas être traitée.",t:"Toutes les informations demandées sont nécessaires au traitement de votre demande.",f:"Toutes les informations demandées sont facultatives."}[ob];
+ var droits="Vous pouvez accéder aux données vous concernant, les rectifier, demander leur effacement ou exercer votre droit à la limitation du traitement"+(b==="e"?", et vous opposer à leur traitement pour des raisons tenant à votre situation particulière":"")+(b==="a"||b==="b"?", et demander leur portabilité":"")+(b==="a"?". Vous pouvez retirer votre consentement à tout moment":"")+".";
+ var t;
+ if($("#mnFormat").value==="court"){
+  t="Les informations recueillies sur ce formulaire sont enregistrées par "+org+" pour "+fin+". Ce traitement repose sur "+BASES[b]+". "+obl+"\n\nElles sont destinées à "+dest+" et conservées "+dur+"."+(hue?" Elles peuvent faire l'objet d'un transfert hors de l'Union européenne : "+hue+".":"")+"\n\n"+droits+" Pour exercer ces droits, contactez : "+ct+"."+(dpo?" Délégué à la protection des données : "+dpo+".":"")+"\n\nSi vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (www.cnil.fr).";
+ } else {
+  t="PROTECTION DE VOS DONNÉES PERSONNELLES\n\nResponsable du traitement\n"+org+(adr?", "+adr:"")+"."+(dpo?"\n\nDélégué à la protection des données\n"+dpo+".":"")+"\n\nFinalité\nVos données sont traitées pour "+fin+".\n\nBase légale\nCe traitement repose sur "+BASES[b]+".\n\nCaractère obligatoire ou facultatif\n"+obl+"\n\nDestinataires\n"+dest+". Vos données ne sont ni vendues ni cédées à des tiers à des fins commerciales.\n\nDurée de conservation\n"+dur+".\n\nTransferts hors de l'Union européenne\n"+(hue||"Aucun transfert de vos données hors de l'Union européenne n'est réalisé.")+"\n\nVos droits\n"+droits+" Vous pouvez également définir des directives relatives au sort de vos données après votre décès.\n\nPour exercer vos droits, contactez : "+ct+". Une réponse vous sera apportée dans un délai d'un mois, prolongeable de deux mois en cas de demande complexe.\n\nRéclamation\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la Commission nationale de l'informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou sur www.cnil.fr.";
+ }
+ $("#mnOut").textContent=t;
+ var w=[];if(b==="a"&&/mairie|commune|service/i.test(fin)&&!/lettre|newsletter|photo|image/i.test(fin))w.push("Une collectivité fonde rarement ses traitements sur le consentement : pour une mission de service public, la base légale est en principe la mission d'intérêt public.");if(/\[/.test(t))w.push("Certains champs sont encore à compléter (entre crochets).");if(hue)w.push("En cas de transfert hors UE, précisez la garantie (décision d'adéquation, clauses contractuelles types...).");
+ $("#mnWarn").hidden=!w.length;$("#mnWarn").innerHTML=w.map(esc).join("<br>")}
+$$("#mnForm input,#mnForm select").forEach(function(el){el.addEventListener("input",genMentions);el.addEventListener("change",genMentions)});
+$("#mnCopy").addEventListener("click",function(){track("Mentions","Texte copié");copyText($("#mnOut").textContent,$("#mnCopied"))});
+genMentions();
+
+/* ================= 4. DROITS ================= */
+var DR=load("droits",[]);$("#drDate").value=today();
+function echeance(d){return d.prolonge?addMonths(d.date,3):addMonths(d.date,1)}
+function renderDr(){var t=today();
+ if(!DR.length){$("#drList").innerHTML='<tr><td colspan="6" class="small">Aucune demande enregistrée.</td></tr>';return}
+ DR.sort(function(a,b){return (a.statut==="Clôturée")-(b.statut==="Clôturée")||echeance(a).localeCompare(echeance(b))});
+ $("#drList").innerHTML=DR.map(function(d){var e=echeance(d),left=daysBetween(t,e),pill;
+  if(d.statut==="Clôturée")pill='<span class="pill p-ok">Clôturée le '+frDate(d.close)+'</span>';
+  else if(left<0)pill='<span class="pill p-ko">En retard de '+(-left)+' j</span>';
+  else if(left<=7)pill='<span class="pill p-warn">'+left+' j restants</span>';
+  else pill='<span class="pill p-info">'+left+' j restants</span>';
+  var limProl=addMonths(d.date,1);
+  return '<tr><td><strong>'+esc(d.ref)+'</strong><br><span class="small">'+esc(d.canal)+(d.trait?" - "+esc(d.trait):"")+'</span>'+(d.note?'<br><span class="small">'+esc(d.note)+'</span>':"")+'</td><td>'+esc(d.type)+'</td><td>'+frDate(d.date)+'</td><td>'+frDate(e)+(d.prolonge?'<br><span class="small">prolongé</span>':"")+'</td><td>'+pill+'</td><td class="noprint">'+(d.statut!=="Clôturée"?'<button class="btn sm" data-close="'+d.id+'">Clôturer</button>'+(!d.prolonge&&t<=limProl?'<button class="btn sm ghost" data-prol="'+d.id+'">Prolonger</button>':""):'')+'<button class="btn sm danger" data-drdel="'+d.id+'">Supprimer</button></td></tr>'}).join("");
+ $$("[data-close]").forEach(function(b){b.onclick=function(){var d=DR.find(function(x){return x.id===b.dataset.close});d.statut="Clôturée";d.close=today();save("droits",DR);renderDr()}});
+ $$("[data-prol]").forEach(function(b){b.onclick=function(){ask("La prolongation n'est possible que si la demande est complexe ou si les demandes sont nombreuses, et à condition d'en informer la personne, avec les motifs, avant la fin du premier mois. Confirmer ?",function(){var d=DR.find(function(x){return x.id===b.dataset.prol});d.prolonge=true;save("droits",DR);renderDr()})}});
+ $$("[data-drdel]").forEach(function(b){b.onclick=function(){ask("Supprimer cette demande du suivi ?",function(){DR=DR.filter(function(x){return x.id!==b.dataset.drdel});save("droits",DR);renderDr()})}})}
+$("#drForm").addEventListener("submit",function(e){e.preventDefault();DR.push({id:uid(),ref:$("#drRef").value.trim(),type:$("#drType").value,date:$("#drDate").value,canal:$("#drCanal").value,trait:$("#drTrait").value.trim(),note:$("#drNote").value.trim(),statut:"En cours"});save("droits",DR);track("Demandes de droits","Demande ajoutée");this.reset();$("#drDate").value=today();renderDr()});
+$("#drCsv").addEventListener("click",function(){track("Demandes de droits","Export CSV");download("demandes-droits.csv",csv([["Référence","Droit","Canal","Traitement","Reçue le","Échéance","Prolongée","Statut","Clôturée le"]].concat(DR.map(function(d){return [d.ref,d.type,d.canal,d.trait,frDate(d.date),frDate(echeance(d)),d.prolonge?"Oui":"Non",d.statut,frDate(d.close)]}))),"text/csv;charset=utf-8")});
+var TPL={
+ ar:"Objet : accusé de réception de votre demande relative à vos données personnelles\n\nMadame, Monsieur,\n\nNous accusons réception de votre demande du [date], reçue le [date de réception], par laquelle vous exercez votre droit [préciser le droit] au titre du règlement général sur la protection des données (RGPD).\n\nConformément à l'article 12 du RGPD, une réponse vous sera apportée dans un délai d'un mois à compter de la réception de votre demande, soit au plus tard le [échéance].\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\n[Signature]",
+ id:"Objet : votre demande relative à vos données personnelles\n\nMadame, Monsieur,\n\nNous avons bien reçu votre demande du [date]. Afin de garantir la confidentialité de vos données et de nous assurer que la demande émane bien de vous, nous avons un doute raisonnable sur votre identité et vous remercions de nous transmettre [préciser le seul élément nécessaire, par exemple une copie d'un justificatif d'identité, que vous pouvez masquer partiellement à l'exception de vos nom, prénom et photographie].\n\nCe document sera utilisé uniquement pour vérifier votre identité et supprimé à l'issue du traitement de votre demande. Le délai de réponse est suspendu jusqu'à la réception de cet élément.\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\n[Signature]",
+ prol:"Objet : prolongation du délai de réponse à votre demande\n\nMadame, Monsieur,\n\nVotre demande du [date], reçue le [date de réception], est en cours de traitement. En raison de [la complexité de votre demande / du nombre de demandes reçues - préciser les motifs], nous ne sommes pas en mesure d'y répondre dans le délai d'un mois.\n\nConformément à l'article 12.3 du RGPD, ce délai est prolongé de deux mois. Une réponse vous sera apportée au plus tard le [nouvelle échéance].\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\n[Signature]",
+ rep:"Objet : réponse à votre demande relative à vos données personnelles\n\nMadame, Monsieur,\n\nPar courrier du [date], vous avez exercé votre droit [préciser]. Nous y avons donné suite : [décrire précisément ce qui a été fait : copie des données jointe, rectification effectuée le..., données effacées le...].\n\n[Pour une demande d'accès : vous trouverez ci-joint une copie des données vous concernant, accompagnée des informations prévues à l'article 15 : finalités, catégories de données, destinataires, durée de conservation, source des données et droits dont vous disposez.]\n\nSi vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (www.cnil.fr).\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\n[Signature]",
+ refus:"Objet : réponse à votre demande relative à vos données personnelles\n\nMadame, Monsieur,\n\nPar courrier du [date], vous avez demandé [préciser]. Nous ne pouvons pas donner une suite favorable à votre demande pour le motif suivant : [motif précis, par exemple : conservation imposée par une obligation légale (préciser le texte) ; exercice du droit d'opposition non applicable à un traitement fondé sur une obligation légale ; demande manifestement infondée ou excessive].\n\nConformément à l'article 12.4 du RGPD, nous vous informons que vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr) et former un recours juridictionnel.\n\nNous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.\n\n[Signature]"
+};
+$("#drTplGo").addEventListener("click",function(){track("Demandes de droits","Modèle de courrier");$("#drTplOut").textContent=TPL[$("#drTpl").value]});
+$("#drTplCopy").addEventListener("click",function(){if(!$("#drTplOut").textContent)$("#drTplOut").textContent=TPL[$("#drTpl").value];copyText($("#drTplOut").textContent)});
+renderDr();
+
+/* ================= 5. VIOLATION ================= */
+var VIO=load("violations",[]),vState=load("vstate",{}),vAns={};
+var vd=$("#vDate");if(vState.date)vd.value=vState.date;
+function nowLocal(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())}
+$("#vNow").addEventListener("click",function(){track("Violation","Compte à rebours lancé");vd.value=nowLocal();vState.date=vd.value;save("vstate",vState);tick()});
+vd.addEventListener("change",function(){vState.date=vd.value;save("vstate",vState);tick()});
+function tick(){if(!vd.value){$("#vTimer").textContent="--:--:--";$("#vLimit").textContent="Indiquez la date de prise de connaissance.";return}
+ var start=new Date(vd.value),lim=new Date(start.getTime()+72*3600e3),ms=lim-new Date();
+ $("#vLimit").textContent="Échéance : "+lim.toLocaleString("fr-FR",{dateStyle:"full",timeStyle:"short"});
+ if(ms<=0){$("#vTimer").textContent="Délai dépassé";$("#vTimer").style.color="var(--red)";$("#vLimit").textContent+=". Notifiez sans attendre en justifiant le retard.";return}
+ var s=Math.floor(ms/1000);$("#vTimer").textContent=pad(Math.floor(s/3600))+":"+pad(Math.floor(s%3600/60))+":"+pad(s%60);$("#vTimer").style.color=ms<12*3600e3?"var(--red)":"var(--navy)"}
+setInterval(tick,1000);tick();
+$$('#t-violation .opts[data-v] input').forEach(function(r){r.addEventListener("change",function(){vAns[r.name.slice(1)]=r.value;vDecide()})});
+function vDecide(){var a=vAns,o="";
+ if(a.q1==="n")o='<div class="alert green">Il ne s\'agit pas d\'une violation de données personnelles au sens du RGPD. Traitez l\'incident de sécurité et documentez-le en interne.</div>';
+ else if(a.q1==="o"){o='<div class="alert"><strong>1. Registre :</strong> inscrivez la violation au registre interne, quelle que soit sa gravité. <strong>Prévenez le DPO immédiatement.</strong></div>';
+  if(a.q2==="n")o+='<div class="alert green"><strong>2. CNIL :</strong> notification non obligatoire si le risque est réellement improbable. Justifiez cette appréciation dans le registre.</div>';
+  else if(a.q2==="o"){o+='<div class="alert red"><strong>2. CNIL :</strong> notification obligatoire dans les 72 heures suivant la prise de connaissance, via le téléservice de la CNIL. Une notification initiale incomplète peut être complétée ensuite.</div>';
+   if(a.q3==="n")o+='<div class="alert green"><strong>3. Personnes :</strong> information individuelle non obligatoire (risque non élevé). Elle peut rester utile pour leur permettre de se protéger.</div>';
+   else if(a.q3==="o"){if(a.q4==="o")o+='<div class="alert"><strong>3. Personnes :</strong> exception applicable. Documentez-la. Si l\'exception retenue est le caractère disproportionné de l\'information individuelle, une communication publique ou une mesure similaire est obligatoire.</div>';
+    else if(a.q4==="n")o+='<div class="alert red"><strong>3. Personnes :</strong> information des personnes concernées obligatoire, dans les meilleurs délais, en termes clairs : nature de la violation, contact du DPO, conséquences probables, mesures prises ou envisagées (article 34.2), et si possible des conseils pour se protéger.</div>';}}}
+ $("#vResult").innerHTML=o}
+$("#vForm").addEventListener("submit",function(e){e.preventDefault();VIO.push({id:uid(),date:vd.value||nowLocal(),titre:$("#vTitre").value.trim(),nature:$("#vNature").value,faits:$("#vFaits").value.trim(),donnees:$("#vDonnees").value.trim(),effets:$("#vEffets").value.trim(),mesures:$("#vMesures").value.trim(),cnil:$("#vCnil").value,pers:$("#vPers").value});save("violations",VIO);track("Violation","Inscription au registre");this.reset();renderVio();alertMsg("Violation inscrite au registre.")});
+function renderVio(){if(!VIO.length){$("#vList").innerHTML='<tr><td colspan="6" class="small">Aucune violation enregistrée.</td></tr>';return}
+ $("#vList").innerHTML=VIO.slice().reverse().map(function(x){return '<tr><td>'+frDate(x.date)+'</td><td><strong>'+esc(x.titre)+'</strong>'+(x.faits?'<br><span class="small">'+esc(x.faits)+'</span>':"")+'</td><td>'+esc(x.nature.split(" ")[0])+'</td><td>'+esc(x.cnil)+'</td><td>'+esc(x.pers)+'</td><td class="noprint"><button class="btn sm danger" data-vdel="'+x.id+'">Supprimer</button></td></tr>'}).join("");
+ $$("[data-vdel]").forEach(function(b){b.onclick=function(){ask("Supprimer cette entrée ? Le registre doit normalement conserver la trace des violations.",function(){VIO=VIO.filter(function(x){return x.id!==b.dataset.vdel});save("violations",VIO);renderVio()})}})}
+$("#vCsv").addEventListener("click",function(){track("Violation","Export CSV");download("registre-violations.csv",csv([["Date","Intitulé","Nature","Faits","Données et personnes","Conséquences","Mesures","Notification CNIL","Information des personnes"]].concat(VIO.map(function(x){return [x.date.replace("T"," "),x.titre,x.nature,x.faits,x.donnees,x.effets,x.mesures,x.cnil,x.pers]}))),"text/csv;charset=utf-8")});
+renderVio();
+
+/* ================= 6. AIPD ================= */
+var CRIT=[
+ ["Évaluation ou notation de personnes","Profilage, prédiction, notation (par exemple attribution de points pour une aide)."],
+ ["Décision automatisée avec effet juridique ou similaire","Décision prise sans intervention humaine et produisant des effets importants pour la personne."],
+ ["Surveillance systématique","Vidéoprotection, géolocalisation des véhicules, contrôle de l'activité des agents."],
+ ["Données sensibles ou à caractère hautement personnel","Santé, opinions, religion, infractions, données sociales ou financières, localisation précise."],
+ ["Traitement à grande échelle","Nombre important de personnes, volume de données, durée ou étendue géographique."],
+ ["Croisement ou combinaison de fichiers","Rapprochement de données issues de traitements aux finalités différentes."],
+ ["Personnes vulnérables","Enfants, personnes âgées, personnes en situation de précarité, agents (déséquilibre de la relation)."],
+ ["Usage innovant ou nouvelle technologie","Reconnaissance biométrique, objets connectés, intelligence artificielle."],
+ ["Traitement empêchant d'exercer un droit ou de bénéficier d'un service","Par exemple un traitement qui conditionne l'accès à une aide ou à un service."]
+];
+var CNIL_LIST=["Données de santé traitées par les établissements de santé ou médico-sociaux pour la prise en charge des personnes","Données génétiques de personnes vulnérables (patients, employés, enfants...)","Profils de personnes physiques établis à des fins de gestion des ressources humaines","Surveillance constante de l'activité des employés","Gestion des alertes et des signalements en matière sociale et sanitaire","Gestion des alertes et des signalements en matière professionnelle","Données de santé nécessaires à la constitution d'un entrepôt de données ou d'un registre","Profilage pouvant aboutir à l'exclusion du bénéfice d'un contrat, à sa suspension ou à sa rupture","Traitements mutualisés de manquements contractuels pouvant aboutir à une exclusion ou à une suspension d'un contrat","Profilage faisant appel à des données provenant de sources externes","Données biométriques permettant d'identifier de manière unique des personnes parmi lesquelles figurent des personnes vulnérables (élèves, personnes âgées...)","Instruction des demandes et gestion des logements sociaux","Accompagnement social ou médico-social des personnes","Données de localisation à large échelle"];
+var ai=load("aipd",{c:{},l:{},nom:""});$("#aiNom").value=ai.nom||"";$("#aiNom").addEventListener("input",function(){ai.nom=this.value;save("aipd",ai);aiCalc()});
+$("#aiCrit").innerHTML='<h3 style="margin-top:0">Les neuf critères</h3>'+CRIT.map(function(c,i){return '<label class="check"><input type="checkbox" data-ac="'+i+'"'+(ai.c[i]?" checked":"")+'><span><strong>'+esc(c[0])+'</strong><br><span class="small">'+esc(c[1])+'</span></span></label>'}).join("");
+$("#aiList").innerHTML='<p class="small">Les quatorze types de traitements de la liste adoptée par la CNIL (délibération n° 2018-327 du 11 octobre 2018), résumés. Cette liste n\'est pas exhaustive : un traitement absent de la liste peut tout de même nécessiter une AIPD. Consultez le texte officiel sur cnil.fr.</p>'+CNIL_LIST.map(function(c,i){return '<label class="check"><input type="checkbox" data-al="'+i+'"'+(ai.l[i]?" checked":"")+'><span>'+esc(c)+'</span></label>'}).join("");
+$$("[data-ac]").forEach(function(c){c.addEventListener("change",function(){ai.c[c.dataset.ac]=c.checked;save("aipd",ai);aiCalc()})});
+$$("[data-al]").forEach(function(c){c.addEventListener("change",function(){ai.l[c.dataset.al]=c.checked;save("aipd",ai);aiCalc()})});
+function aiCalc(){var n=CRIT.filter(function(_,i){return ai.c[i]}).length,l=CNIL_LIST.filter(function(_,i){return ai.l[i]}).length,o='<h3 style="margin-top:0">Résultat'+(ai.nom?" : "+esc(ai.nom):"")+'</h3><p>Critères remplis : <strong>'+n+' sur 9</strong>.</p>';
+ if(l)o+='<div class="alert red"><strong>AIPD obligatoire.</strong> Le traitement figure dans la liste de la CNIL. Réalisez l\'analyse avant la mise en œuvre, avec l\'avis du DPO (le logiciel PIA de la CNIL est gratuit).</div>';
+ else if(n>=2)o+='<div class="alert red"><strong>AIPD requise en principe.</strong> Le traitement remplit au moins deux critères. Si vous estimez malgré tout qu\'il ne présente pas de risque élevé, motivez et documentez cette décision avec le DPO.</div>';
+ else if(n===1)o+='<div class="alert"><strong>AIPD a priori non obligatoire.</strong> Un seul critère : restez vigilant et documentez l\'analyse. Une AIPD peut être menée volontairement si le risque vous paraît élevé.</div>';
+ else o+='<div class="alert green"><strong>AIPD non requise</strong> au regard des critères. Inscrivez néanmoins le traitement au registre.</div>';
+ $("#aiResult").innerHTML=o}
+aiCalc();
+
+/* ================= 7. SOUS-TRAITANT ================= */
+var CL=[
+ ["Objet, durée, nature et finalité du traitement","Article 28.3, premier alinéa"],
+ ["Type de données et catégories de personnes concernées","Article 28.3, premier alinéa"],
+ ["Traitement uniquement sur instruction documentée de la collectivité, y compris pour les transferts hors UE","Article 28.3.a"],
+ ["Engagement de confidentialité des personnes autorisées à traiter les données","Article 28.3.b"],
+ ["Mesures de sécurité adaptées (article 32), décrites en annexe","Article 28.3.c"],
+ ["Recours à un autre sous-traitant soumis à autorisation préalable écrite et aux mêmes obligations","Articles 28.2 et 28.4"],
+ ["Aide à la collectivité pour répondre aux demandes d'exercice des droits","Article 28.3.e"],
+ ["Aide pour la sécurité, la notification des violations et les AIPD (articles 32 à 36)","Article 28.3.f"],
+ ["Notification des violations à la collectivité dans les meilleurs délais","Article 33.2"],
+ ["Suppression ou restitution des données en fin de contrat, au choix de la collectivité","Article 28.3.g"],
+ ["Mise à disposition des informations nécessaires et possibilité d'audits","Article 28.3.h"],
+ ["Information de la collectivité si une instruction lui paraît contraire au RGPD","Article 28.3, dernier alinéa"],
+ ["Lieu d'hébergement des données précisé ; garanties en cas de transfert hors UE","Chapitre V du RGPD"],
+ ["Désignation d'un DPO ou d'un contact chez le prestataire","Bonne pratique"]
+];
+var st=load("st",{c:{},nom:"",objet:""});$("#stNom").value=st.nom||"";$("#stObjet").value=st.objet||"";
+["stNom","stObjet"].forEach(function(id){$("#"+id).addEventListener("input",function(){st[id==="stNom"?"nom":"objet"]=this.value;save("st",st)})});
+$("#stList").innerHTML='<h3 style="margin-top:0">Clauses à vérifier</h3>'+CL.map(function(c,i){return '<label class="check"><input type="checkbox" data-sc="'+i+'"'+(st.c[i]?" checked":"")+'><span>'+esc(c[0])+'<br><span class="small">'+esc(c[1])+'</span></span></label>'}).join("");
+$$("[data-sc]").forEach(function(c){c.addEventListener("change",function(){st.c[c.dataset.sc]=c.checked;save("st",st);stCalc()})});
+function stCalc(){var req=CL.length-1,ok=0,miss=[];CL.forEach(function(c,i){if(i===CL.length-1){if(!st.c[i])miss.push(c[0]+" (recommandé)");return}if(st.c[i])ok++;else miss.push(c[0])});
+ $("#stScore").textContent=ok+"/"+req;$("#stGauge").style.width=Math.round(ok/req*100)+"%";
+ $("#stLevel").innerHTML=ok===req?'<span class="pill p-ok">Clauses obligatoires présentes</span>':'<span class="pill p-ko">Contrat incomplet</span>';
+ $("#stMissing").innerHTML=miss.length?'<h3>Éléments manquants</h3><ul>'+miss.map(function(m){return "<li>"+esc(m)+"</li>"}).join("")+'</ul><p class="small">Demandez au prestataire un avenant ou une annexe « protection des données ». La Commission européenne publie des clauses contractuelles types entre responsable de traitement et sous-traitant, utilisables telles quelles.</p>':'<p class="small">Le contrat couvre les exigences de l\'article 28. Conservez-le avec la fiche du registre correspondante.</p>'}
+stCalc();
+
+$$('a[href*="linkedin.com"],a[href*="github.com/shamsetdean"]').forEach(function(l){l.addEventListener("click",function(){track("Remerciement",/linkedin/.test(l.href)?"LinkedIn":"GitHub")})});
+/* ================= sauvegarde globale ================= */
+var KEYS=["diag","registre","org","droits","violations","vstate","aipd","st"];
+$("#allExport").addEventListener("click",function(){track("Sauvegarde","Export global");var o={app:"boite-outils-rgpd",version:1,date:new Date().toISOString()};KEYS.forEach(function(k){o[k]=load(k,null)});download("boite-outils-rgpd-sauvegarde-"+today()+".json",JSON.stringify(o,null,2),"application/json")});
+$("#allImport").addEventListener("change",function(){readJson(this,function(d){if(d.app!=="boite-outils-rgpd")return alertMsg("Ce fichier n'est pas une sauvegarde de la boîte à outils.");ask("Remplacer les données actuelles par celles de la sauvegarde ?",function(){KEYS.forEach(function(k){if(d[k]!=null)save(k,d[k])});location.reload()})})});
+$("#allClear").addEventListener("click",function(){ask("Effacer définitivement toutes les données de la boîte à outils stockées dans ce navigateur ? Pensez à exporter avant.",function(){KEYS.forEach(function(k){try{localStorage.removeItem("rgpdbox_"+k)}catch(e){}});location.reload()})});
+})();
+</script>
+</body>
+</html>
