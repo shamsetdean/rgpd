@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://shamsetdean.github.io/rgpd/og-image.png">
 <style>
   :root{
-    --ink:#14213d; --paper:#fbf8f1; --accent:#b4400f; --teal:#1b998b;
+    --ink:#14213d; --paper:#fbf8f1; --accent:#b0380c; --teal:#1b998b;
     --gold:#f3a712; --soft:#e9e4d8; --muted:#5b6478; --white:#ffffff;
     --navh:52px; --radius:18px;
   }
@@ -825,7 +825,7 @@ items.forEach(i=>i.addEventListener('click',()=>{i.classList.toggle('done');
 $('#startClock').addEventListener('click',function(){
   const arc=$('#arc'),val=$('#hours'),C=326.7,al=$('#alarm');let h=72;this.disabled=true;$('#clockSr').textContent='Compte à rebours lancé.';arc.style.stroke='#f3a712';
   const t=setInterval(()=>{h--;val.textContent=h+' h';arc.style.strokeDashoffset=C*(1-h/72);
-    if(h<=24)arc.style.stroke='#b4400f';
+    if(h<=24)arc.style.stroke='#b0380c';
     if(h<=0){clearInterval(t);val.textContent='CNIL';$('#clockSr').textContent='Les 72 heures sont écoulées : la CNIL aurait dû être notifiée.';al.classList.add('ringing');this.disabled=false;this.textContent='Recommencer';
       setTimeout(()=>{al.classList.remove('ringing');arc.style.strokeDashoffset=0;val.textContent='72 h'},2500)}},100)});
 
@@ -870,7 +870,7 @@ const Q=[
  {q:"Le DPO est-il personnellement responsable si la collectivité n'est pas conforme ?",o:["Oui, c'est son rôle","Non, la responsabilité reste celle de la collectivité","Seulement s'il est externe"],a:1,e:"La CNIL précise que le délégué n'est pas personnellement responsable : la responsabilité incombe au responsable de traitement."}
 ];
 let qi=0,score=0;const box=$('#quizBox');
-function confetti(){const c=['#b4400f','#f3a712','#1b998b','#14213d'];
+function confetti(){const c=['#b0380c','#f3a712','#1b998b','#14213d'];
   for(let i=0;i<60;i++){const s=document.createElement('span');s.className='confetti';
     s.style.left=Math.random()*100+'%';s.style.background=c[i%4];s.style.animationDelay=Math.random()*.6+'s';
     box.appendChild(s);setTimeout(()=>s.remove(),3400)}}
